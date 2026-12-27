@@ -18,7 +18,7 @@ int main(void) {
         if (mach_timebase_info(&timebase)!=KERN_SUCCESS) return 2;
         double tick=(double)timebase.numer/timebase.denom*1e-9;
         unsigned long reference = 0;
-        printf("workers,seconds,cpu_seconds,energy_nj,thermal_start,thermal_end,checksum\n");
+        printf("workers,seconds,cpu_seconds,energy_nj,thermal_start,thermal_end,checksum,cycles,instructions,pcycles,ptime_seconds\n");
         for (int r=0; r<9; r++) {
             long thermal = info.thermalState;
             if (thermal >= NSProcessInfoThermalStateSerious) return 3;
@@ -44,7 +44,25 @@ int main(void) {
             printf("%d,%.6f,%.6f,",n,elapsed,cpu);
             if (after.ri_energy_nj>before.ri_energy_nj)
                 printf("%llu", (unsigned long long)(after.ri_energy_nj-before.ri_energy_nj));
-            printf(",%ld,%ld,%lx\n",thermal,(long)info.thermalState,sum);
+            printf(",%ld,%ld,%lx",thermal,(long)info.thermalState,sum);
+            // Empty fields preserve unavailable counters.
+            #define DELTA(field) do { \
+                putchar(','); \
+                if (after.field > before.field) \
+                    printf("%llu", (unsigned long long)(after.field - before.field)); \
+            } while (0)
+            DELTA(ri_cycles);
+            DELTA(ri_instructions);
+            DELTA(ri_pcycles);
+            #undef DELTA
+            putchar(',');
+            if (after.ri_user_ptime >= before.ri_user_ptime &&
+                after.ri_system_ptime >= before.ri_system_ptime) {
+                double pt = ((after.ri_user_ptime - before.ri_user_ptime) +
+                             (after.ri_system_ptime - before.ri_system_ptime)) * tick;
+                if (pt > 0) printf("%.6f",pt);
+            }
+            putchar('\n');
             fflush(stdout);
         }
     }

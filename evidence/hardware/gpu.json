@@ -1,0 +1,40 @@
+{
+  "bundle": "com.apple.AGXG13G",
+  "version": "363.5.5",
+  "service": "AGXAcceleratorG13G_B0",
+  "evidence_id": "ev_713149126ca7f3a2219a22f662b9aa88ea8683b92cb98143d6dd951d42209b0d",
+  "samples": 10,
+  "elapsed_s": 4.998,
+  "metrics": {
+    "Device Utilization %": {
+      "readings": 10,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 4
+    },
+    "Renderer Utilization %": {
+      "readings": 10,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 4
+    },
+    "Tiler Utilization %": {
+      "readings": 10,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 4
+    },
+    "In use system memory": {
+      "readings": 10,
+      "minimum": 295403520,
+      "median": 325943296.0,
+      "maximum": 330792960
+    },
+    "recoveryCount": {
+      "readings": 10,
+      "minimum": 0,
+      "median": 0.0,
+      "maximum": 0
+    }
+  }
+}

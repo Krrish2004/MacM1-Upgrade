@@ -1,0 +1,34 @@
+{
+  "medians": {
+    "1": {
+      "P_Mcycles_per_cpu_s": 3145.877983,
+      "P_time_percent": 99.664465,
+      "avg_busy_cores": 0.991404,
+      "instructions_per_cycle": 0.8312,
+      "process_W": 1.565051,
+      "seconds": 2.306627
+    },
+    "4": {
+      "P_Mcycles_per_cpu_s": 2988.05769,
+      "P_time_percent": 97.475141,
+      "avg_busy_cores": 3.983873,
+      "instructions_per_cycle": 0.832485,
+      "process_W": 5.830741,
+      "seconds": 0.611897
+    },
+    "8": {
+      "E_Mcycles_per_cpu_s": 2063.950794,
+      "P_Mcycles_per_cpu_s": 2988.853718,
+      "P_time_percent": 55.037908,
+      "avg_busy_cores": 6.923804,
+      "instructions_per_cycle": 0.833363,
+      "process_W": 6.35547,
+      "seconds": 0.410387
+    }
+  },
+  "fastest_workers": 8,
+  "thermal_peak": 0,
+  "source": "Now drawing from 'AC Power'",
+  "sha256": "78b1b5e09cf168630e15589fed742cc07af28b16f6a79bad929253768bd20cb7",
+  "evidence_id": "ev_f4194634c4f166df41e8177edc05a4132742247029dab84d114b5cb9f45b85a6"
+}

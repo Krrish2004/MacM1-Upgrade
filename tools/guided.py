@@ -1,4 +1,4 @@
-"""Run the read-only M1 service audit or the virtual ARM64 reset tests."""
+"""Run guided M1 hardware diagnostics or virtual reset tests."""
 import argparse
 import json
 import os
@@ -36,13 +36,26 @@ def services():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("workflow", choices=["services", "rom"])
+    parser.add_argument("workflow", choices=["services", "rom", "battery", "gpu", "workload"])
     args = parser.parse_args()
-    guide = "research_module" if args.workflow == "services" else "verify_delivery"
+    guide = "research_module" if args.workflow in ("services", "gpu", "battery") else "verify_delivery"
     prompt = json.loads(run("node", "tools/ia-mcp.mjs", "guide", guide))
     print("IA guidance", prompt["rendered_prompt"].splitlines()[0], flush=True)
     if args.workflow == "services":
         services()
+    elif args.workflow != "rom":
+        prompts = {
+            "battery": ("Compare driver metadata, reported health and capacity.",
+                        "The adapter rating does not measure CPU power."),
+            "gpu": ("Sample IOAccelerator for about five seconds. Reproduce the slowdown now.",
+                    "Review utilization during this window. Missing readings remain unknown."),
+            "workload": ("Run nine equal-work passes. Keep the power source steady.",
+                         "Compare elapsed times within this run. Cycle rates are task averages."),
+        }
+        before, after = prompts[args.workflow]
+        print(before, flush=True)
+        print(run(sys.executable, f"tools/rea_{args.workflow}.py"))
+        print(after)
     else:
         print("Build reset code, verify the object with REA and run eight emulated boots.", flush=True)
         print(run(sys.executable, "firmware/verify.py"))

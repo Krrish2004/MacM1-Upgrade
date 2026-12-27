@@ -1,0 +1,12 @@
+{
+  "evidence_id": "ev_fd005a910451591e46728fda05212dc947248734978ce302b668654fb2eb1a9f",
+  "CFBundleVersion": "161.0.0",
+  "AppleRawMaxCapacity": 3229,
+  "DesignCapacity": 4382,
+  "capacity_percent": 73.69,
+  "ExternalConnected": true,
+  "adapter_rating_W": 68,
+  "cycles": 718,
+  "condition": "Check Battery",
+  "reported_max_percent": 74
+}
