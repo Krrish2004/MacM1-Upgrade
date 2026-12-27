@@ -1,0 +1,36 @@
+# Power and driver follow-up · 27 December 2026
+
+The short test showed a small elapsed-time difference between power sources. It did not establish a forced CPU cap or connect battery wear to a driver fault.
+
+## Measurements
+
+Run `./compare-power.zsh` on each power source with similar foreground activity. Requires macOS Command Line Tools. The wrapper compiles [power-check.m](power-check.m) locally and saves each run under ignored local-captures. Only compare like job counts. Each job executes the same 300 million iteration integer loop. Eight jobs run through dispatch_apply without CPU pinning. The probe stops before the next pass if thermal pressure reaches serious.
+
+| Run | Median of 3 single-job passes | Median of 6 eight-job passes |
+|---|---:|---:|
+| [AC before Dock changes](evidence/power-review/ac.txt) | 572.4 ms | 823.9 ms |
+| [AC after Dock changes](evidence/power-review/ac-profile.txt) | 584.0 ms | 789.85 ms |
+| [Battery](evidence/power-review/battery.txt) | 591.9 ms | 845.6 ms |
+| [Battery repeat](evidence/power-review/battery-repeat.txt) | 572.7 ms | 834.9 ms |
+
+Pooling individual passes by source gives AC medians of 578.45 and 813.30 ms. Battery medians were 582.25 and 837.15 ms, or 0.66% and 2.93% longer. Both AC trials preceded the battery trials. Only the second AC trial used the same Dock settings as the battery runs. Background work, scheduling and test order were uncontrolled. The timing ranges overlap. These are short arithmetic tests at full charge, with no sustained workload, low-charge test, GPU benchmark or real build timing. They cannot measure an animation improvement.
+
+All samples showed nominal thermal state (0), Low Power Mode off and eight active processors. IOPMCopyCPUPowerStatus and IOPMGetThermalWarningLevel returned kIOReturnNotFound. Missing published values leave instantaneous limits unknown. pmset reported no thermal or performance warning. powermetrics required root and was not run with elevated privileges. A three-hour log query for CPU speed and scheduler keys, thermal pressure and battery health in powerd, thermalmonitord and kernel returned no matching entries.
+
+## Battery and driver evidence
+
+System Profiler reported 718 cycles, 74% maximum capacity, Service Recommended and no low-charge warning. IORegistry showed full charge capacity 3233 against design capacity 4382 (73.8%) on battery. A full charge refers to today's reduced capacity. The connected adapter reported 68 W. Consider [battery service](https://support.apple.com/guide/mac-help/check-the-condition-of-your-computers-battery-mh20865/mac) for runtime. No speed improvement from replacement was established.
+
+Loaded drivers included AppleSmartBatteryManager 161.0.0, ApplePMGR and AppleT8103PMGR. AppleSmartBatteryManager's installed extension directory contained metadata without a standalone executable. The following analysis covers user-space services and exposed signals. Kernel and firmware policies remain unverified.
+
+[REA and Hopper](evidence/power-review/rea.tsv) located CPU_Speed_Limit at 0x10007d92b in powerd. References passed through 0x10009f0d0 to 0x1000448f4 in sub_100044820. The decompiled routine reads CPU speed, processor count and scheduler limit keys from a dictionary and includes calls to IOPMCopyCPUPowerStatus and IOPMGetThermalWarningLevel. Session evidence ev_68b521fe90d7e59efc3a3c67c915c3f74e363afe8e71185779f36b682e7b1040. This identifies a reporting path. The thermalPressureLevel string in thermalmonitord also provides no trigger threshold or live reading. See [earlier driver review](INVESTIGATION.md) for graphics, storage and input checks.
+
+## Reversible Dock changes
+
+Both launchanim and mineffect were originally absent. Applied launchanim=false to request no application opening bounce and mineffect=scale for minimization. Verified both stored values, ran undo, verified both keys absent, then reapplied and verified. Actual frame timing remains unmeasured.
+
+- Restore with `./dock-profile.zsh undo`. Keep the ignored local-captures/dock-profile-active marker until rollback. The script preserves later changes to different values.
+- Reapply with `./dock-profile.zsh apply` only when both original keys are absent. Each action restarts the current user's Dock.
+- If the marker is lost, check the two preferences first. On the original Mac only, restore unchanged profile values with `defaults delete com.apple.dock launchanim` and `defaults delete com.apple.dock mineffect`, then restart the Dock.
+
+No battery warnings, thermal safeguards, drivers, indexing, database services or VM settings were changed. The [ranked experiments](INVESTIGATION.md#experiments-in-suggested-order) remain available for workload-specific delays.

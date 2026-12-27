@@ -33,3 +33,7 @@ Record the clock time, action, visible delay, battery or AC power and open apps.
 | start.txt and end.txt | Compare swap allocation, thermal warnings and the first block storage driver's cumulative counters. |
 
 Sampling is approximately once per second. The streams start independently and can drift. Subsecond frame misses, individual I/O delays, clock speeds and thread scheduling require finer tracing. Review process names and timestamps before sharing recordings.
+
+## Follow-up on battery performance and Dock preferences
+
+See [power tests and rollback](POWER.md) for the later AC and battery comparison, REA findings and the two preferences changed after the initial investigation. Run `./dock-profile.zsh undo` to restore the original Dock settings.
