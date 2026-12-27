@@ -1,0 +1,10 @@
+# Orthographic front view. Common zero and 100 scene units per second.
+def elapsed(seconds,z) = box(100*seconds,4,16) | move(50*seconds,0,z)
+one = elapsed(2.306627,56) | mat("navy",color=(0.10,0.23,0.42))
+four = elapsed(0.611897,28) | mat("blue",color=(0.19,0.49,0.83))
+eight = elapsed(0.410387,0) | mat("teal",color=(0.09,0.69,0.58))
+_mark = box(3,4,3) | mat("count",color=(0.10,0.23,0.42))
+single = box(3,4,3) | move(-9,0,56) | mat("navy",color=(0.10,0.23,0.42))
+_four = box(3,4,3) | mat("count4",color=(0.10,0.23,0.42))
+quartet = inst(_four,at=[(-9-5*i,0,28) for i in range(4)])
+octet = inst(_mark,at=[(-9-5*i,0,0) for i in range(8)])

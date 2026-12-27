@@ -2,6 +2,8 @@
 
 This is a local development image for **MacBookAir10,1, macOS build 26C91**. The native CLI and two prebuilt probes use ad-hoc signatures. This is suitable for local build testing. No Developer ID approval, notarization or distribution qualification is claimed. Respect Gatekeeper decisions.
 
+**Starting from a fresh clone?** Follow [Build and verify](#build-and-verify) first. The steps below assume you already built the image.
+
 ## Run the profile
 
 Open the locally built disk image. In Terminal, use the name of its mounted volume.
