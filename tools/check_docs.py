@@ -1,6 +1,7 @@
 """Offline checks for the repository's local Markdown links and published medians."""
 import csv
 import re
+import subprocess
 from pathlib import Path
 from statistics import median
 
@@ -18,6 +19,32 @@ def require(condition, message):
 def rows(path):
     with (ROOT / "evidence" / path).open(newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def installer():
+    """Exercise both documented one-liners with no network or preference writes."""
+    guide = (DOCS / "LOCAL-BUILD.md").read_text()
+    match = re.search(r"^\(rev=([0-9a-f]{40});", HOME, re.M)
+    require(match, "Missing installer revision")
+    rev = match.group(1)
+    require(f"/blob/{rev}/install.sh" in HOME, "Review link uses a different revision")
+    url = "https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/$rev/install.sh"
+    fetch = f'/usr/bin/curl -qfsSL "{url}"'
+    for page, suffix, mode in [(HOME, "", ""), (guide, " install.sh --plan", "--plan")]:
+        command = (f'(rev={rev}; script=$({fetch}) && '
+                   f'M1AIR_REV="$rev" /bin/bash -c "$script"{suffix})')
+        require(command in page.split("```sh\n", 1)[1].split("\n```", 1)[0].splitlines(),
+                "Installer example differs from the tested command")
+        # A failed transfer may already have returned valid shell code.
+        for status in (0, 18):
+            fake = f"""echo 'echo "$M1AIR_REV:$*"'; exit {status}"""
+            test = command.replace(fetch, fake)
+            result = subprocess.run(["/bin/bash", "-c", test], capture_output=True,
+                                    text=True, env={"PATH": "/usr/bin:/bin"})
+            require(result.returncode == status, "Download failure was masked")
+            require(result.stdout == ("" if status else f"{rev}:{mode}\n"),
+                    "Installer ran after a partial download or received incorrect arguments")
+    print(f"Checked installer, preview and interrupted download at {rev[:7]}")
 
 
 def links():
@@ -90,6 +117,7 @@ def archived():
 
 if __name__ == "__main__":
     links()
+    installer()
     build()
     archived()
     print("Build, CPU, compressor and power comparisons match archived data")

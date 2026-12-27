@@ -32,3 +32,9 @@ Revision `e314f0a` passed 27 Rust tests and the mounted-image smoke tests on the
 The smoke tests checked the signatures, helper digests, tampered copy, archived replays and directory-specific legacy markers. All four noninteractive apply and undo variants exited 2 with the expected session error and unchanged status. Simulated Dock tests covered lost ownership records and interrupted removal. No live Dock write or user preference rollback was attempted.
 
 Run `python3 tools/check_docs.py` to repeat the link and data checks. The [original package evidence](../evidence/airbuild/README.md) describes an earlier build.
+
+## One-command verification on 27 December 2026
+
+The published installer and checkout both used `eff6a60603b721b5faf2375a1cdd2b1cb9608615`. GitHub CLI completed the automatic path. Anonymous HTTPS Git completed the preview with GitHub CLI off PATH. This Mac already had the Dock targets and an older profile marker. The automatic path skipped the Dock pair and left the journal unchanged. Fresh preference writes remain untested in this run.
+
+An unavailable revision stopped before building and preserved the current link. Run `python3 tools/check_docs.py` for the documented command and partial-download tests. Run `bash tools/test-installer.sh` for the Rust, Cargo and rustfmt selection checks. When updating the pinned revision, change the installer review link, apply command and preview together.

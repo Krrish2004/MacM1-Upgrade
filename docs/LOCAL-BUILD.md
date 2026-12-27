@@ -4,18 +4,14 @@ This is a local development image for **MacBookAir10,1, macOS build 26C91**. The
 
 ## One-command installer
 
-Use the [README command](../README.md#install-and-apply-in-one-command) from a native foreground Terminal. If Apple developer tools are missing, run `xcode-select --install`, complete the Apple installer, then retry. The script checks the machine and desktop user before cloning. It uses `gh repo clone` when authenticated and otherwise falls back to Git over HTTPS. Both paths follow the public `main` branch. Only run code from a source you trust.
+Use the [README command](../README.md#install-and-apply-in-one-command) from a native foreground Terminal. If Apple developer tools are missing, run `xcode-select --install`, complete the Apple installer, then retry. The script checks the machine and desktop user before cloning. It uses `gh repo clone` when authenticated and otherwise falls back to Git over HTTPS. Both documented commands check out the same revision as the downloaded installer. Running the standalone script without `M1AIR_REV` follows the public `main` branch. Only run code from a source you trust.
 
-For a reproducible install, this single command downloads the complete installer before running it and checks out the same exact commit for the build. It runs `apply -y`.
-
-```sh
-(rev=7534489c5c7664f93f3bd9e1a110c5cc1c171f87; script=$(curl -fsSL "https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/$rev/install.sh") && M1AIR_REV="$rev" /bin/bash -c "$script")
-```
+The README command waits for curl to finish before running Bash. It sets `M1AIR_REV` inside a subshell, so it leaves your shell environment unchanged. The installer checks the selected commit before starting the build.
 
 For a preview, use the following instead. It builds and installs the CLI and switches the `current` link but skips preference changes.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/7534489c5c7664f93f3bd9e1a110c5cc1c171f87/install.sh | /bin/bash -s -- --plan
+(rev=eff6a60603b721b5faf2375a1cdd2b1cb9608615; script=$(/usr/bin/curl -qfsSL "https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/$rev/install.sh") && M1AIR_REV="$rev" /bin/bash -c "$script" install.sh --plan)
 ```
 
 Run these individually after installation.

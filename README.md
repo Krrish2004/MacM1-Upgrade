@@ -10,17 +10,17 @@ Apply and undo require **MacBookAir10,1** running macOS build **26C91**. The loc
 
 ## Install and apply in one command
 
-Run in a local Terminal on the supported Mac with Apple Command Line Tools installed. This runs a fixed version of the [installer](install.sh) and builds the latest source from `main`.
+Run in a local Terminal on the supported Mac with Apple Command Line Tools installed. One command downloads the [installer](https://github.com/Krrish2004/MacM1-Upgrade/blob/eff6a60603b721b5faf2375a1cdd2b1cb9608615/install.sh) and builds the same pinned revision.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/7534489c5c7664f93f3bd9e1a110c5cc1c171f87/install.sh | /bin/bash
+(rev=eff6a60603b721b5faf2375a1cdd2b1cb9608615; script=$(/usr/bin/curl -qfsSL "https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/$rev/install.sh") && M1AIR_REV="$rev" /bin/bash -c "$script")
 ```
 
 The installer clones the public repo, prepares Rust if needed, builds and tests the app, checks both probes and runs `apply -y`. No GitHub login or sudo required.
 
 **What changes automatically?** If both Dock preferences are absent, the tool disables launch animation, selects scale minimization and restarts the Dock. It takes two 15-second measurements. Seven other steps remain manual. Check for older Dock profiles in other checkouts first.
 
-[Pin a revision, preview, check status or undo](docs/LOCAL-BUILD.md#one-command-installer) · [Build manually](#start-from-a-clone)
+[Preview, check status or undo](docs/LOCAL-BUILD.md#one-command-installer) · [Build manually](#start-from-a-clone)
 
 ## Measured improvements
 
