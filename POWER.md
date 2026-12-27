@@ -53,3 +53,27 @@ No battery warnings, thermal safeguards, drivers, indexing, database services or
 System Settings explicitly attributed Service Recommended to significantly reduced capacity. A second IORegistry reading gave 3229 / 4382 (73.7%), consistent with the rounded 74% reading. The low-charge warning was off. REA with Hopper traced IOPSBatteryHealthState in the same powerd build to a dictionary assignment in sub_100018774 (session evidence ev_c79dfdfe09f8aba4f80f425e7acb37a5181cc8fcd1f47299d0c0938966856610). This is evidence of status reporting only. Software edits cannot restore worn cells. No status data was changed. A technician can assess replacement through Battery Health → Service Options.
 
 Reduce Motion and Reduce Transparency were both off before this follow-up. Both switches were enabled and verified in System Settings. They affect animations and background appearance. No speedup is established. To restore the previous appearance, turn off Reduce Motion under Accessibility → Motion and Reduce Transparency under Accessibility → Display. The Dock script manages its two Dock keys separately.
+
+## Increasing CPU utilization on AC
+
+REA with Hopper found LowPowerMode, HighPowerMode and powermode strings in /usr/bin/pmset (arm64, evidence ev_d2b21fe09ae22c8b903d62e52d505170d812ff72c1e8ba79bbbb45cee883f721). The shared utility contains names for multiple models. On this Mac, pmset -g cap listed lowpowermode only among the power modes. It was already off on AC and battery. [Apple's compatibility list](https://support.apple.com/en-ie/101613) excludes the M1 Air from High Power Mode.
+
+The [parallel workload probe](power-scale.m) runs eight independent tasks per pass with a varying number of concurrent workers. On AC, the [nine captured passes](evidence/cpu/scaling.csv) returned the same checksum. Each worker count ran three times in rotating order. All boundary thermal readings were nominal.
+
+| Workers | Median duration | Median process power estimate | Relative throughput |
+|---|---:|---:|---:|
+| 1 | 2.271 s | 1.59 W | 1.00× |
+| 4 | 0.609 s | 5.93 W | 3.73× |
+| 8 | 0.390 s | 6.56 W | 5.83× |
+
+Each power estimate divides the change in the process's ri_energy_nj by elapsed seconds and one billion. See [process energy accounting](https://nosleeplab.com/notes/per-app-power-apple-silicon-mach-ticks-ri-energy-nj). These are OS estimates for this process. They exclude unrelated activity and do not measure total chip or wall power. Whole-system telemetry updated too slowly for individual passes. This short integer test cannot predict sustained speed, serial performance or memory-heavy workloads.
+
+To repeat from the repository root with Command Line Tools installed, run
+
+```sh
+mkdir -p local-captures
+clang -O2 -fobjc-arc -framework Foundation power-scale.m -o local-captures/power-scale
+./local-captures/power-scale
+```
+
+For real builds that support parallelism, compare four and eight jobs on equivalent inputs. For example, use `cmake --build build --parallel 4` in a configured CMake project and compare against eight jobs. Check memory pressure on this 8 GB machine. No global worker counts, driver settings, power limits or protections were changed.
