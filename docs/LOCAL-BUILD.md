@@ -6,7 +6,13 @@ This is a local development image for **MacBookAir10,1, macOS build 26C91**. The
 
 Use the [README command](../README.md#install-and-apply-in-one-command) from a native foreground Terminal. If Apple developer tools are missing, run `xcode-select --install`, complete the Apple installer, then retry. The script checks the machine and desktop user before cloning. It uses `gh repo clone` when authenticated and otherwise falls back to Git over HTTPS. Both paths follow the public `main` branch. Only run code from a source you trust.
 
-For a preview, use the following instead. It builds and installs the CLI but skips preference changes.
+For a reproducible install, this single command downloads the complete installer before running it and checks out the same exact commit for the build. It runs `apply -y`.
+
+```sh
+(rev=7534489c5c7664f93f3bd9e1a110c5cc1c171f87; script=$(curl -fsSL "https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/$rev/install.sh") && M1AIR_REV="$rev" /bin/bash -c "$script")
+```
+
+For a preview, use the following instead. It builds and installs the CLI and switches the `current` link but skips preference changes.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/main/install.sh | /bin/bash -s -- --plan

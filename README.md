@@ -20,7 +20,7 @@ The installer clones the public repo, prepares Rust if needed, builds and tests 
 
 **What changes automatically?** If both Dock preferences are absent, the tool disables launch animation, selects scale minimization and restarts the Dock. It takes two 15-second measurements. Seven other steps remain manual. Check for older Dock profiles in other checkouts first.
 
-[Preview without applying, check status or undo](docs/LOCAL-BUILD.md#one-command-installer) · [Build manually](#start-from-a-clone)
+[Pin a revision, preview, check status or undo](docs/LOCAL-BUILD.md#one-command-installer) · [Build manually](#start-from-a-clone)
 
 ## Measured improvements
 
