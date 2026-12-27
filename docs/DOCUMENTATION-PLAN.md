@@ -24,3 +24,11 @@ The opening page should let a Mac owner decide whether to try the guide, what mi
 ## Maintenance
 
 When evidence changes, regenerate the figures, inspect the rendered README at narrow widths, check relative links and rerun the replay commands. Keep the version and compatibility boundary aligned with the CLI. Review any new evidence for identifiers and process names before committing. Keep distribution, license and signing decisions separate from documentation edits.
+
+## Offline verification on 27 December 2026
+
+Revision `e314f0a` passed 27 Rust tests and the mounted-image smoke tests on the original 8 GB Air. We rebuilt the full disk image from the extracted source archive with an empty Cargo home and `CARGO_NET_OFFLINE=true`. Rust 1.88.0 and the Apple tools were installed beforehand. Cargo offline mode covers dependency resolution. We did not disconnect the machine from the network.
+
+The smoke tests checked the signatures, helper digests, tampered copy, archived replays and directory-specific legacy markers. All four noninteractive apply and undo variants exited 2 with the expected session error and unchanged status. Simulated Dock tests covered lost ownership records and interrupted removal. No live Dock write or user preference rollback was attempted.
+
+Run `python3 tools/check_docs.py` to repeat the link and data checks. The [original package evidence](../evidence/airbuild/README.md) describes an earlier build.
