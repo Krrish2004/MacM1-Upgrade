@@ -1,5 +1,7 @@
 # M1 MacBook Air performance investigation
 
+**Planning only** · [One-command M1 Air release and rollback decisions](docs/M1-AIR-PLAN.md) · [Rust tools, dependencies and release tests](docs/RUST-TOOLS-PLAN.md). The proposed release is not available yet.
+
 **27 December 2026 · macOS 27.3.1 · MacBookAir10,1 · 8 GB unified memory**
 
 The Mac had CPU headroom throughout the samples. The strongest leads were short bursts of background work and recurring display updates. No confirmed slowdown was timestamped during recording, so the cause remains open. The follow-up changed two Dock animation preferences. Drivers, services and battery protections were left unchanged.
