@@ -42,3 +42,24 @@ Run `./driverkit/check.zsh` from the repository root. It compiles [DriverPower.c
 REA inspected com.apple.AppleUserHIDDrivers.dext metadata (ev_fa41165daa5443733a094ca32ae6da70da5a67e619e2befc8502644dd8729cab). Its personalities illustrate provider matching for HID devices. No Apple matching identity was reused. A deployment requires an actual supported provider, a DriverKit target, appropriate entitlements and signing, a host app and device testing.
 
 Ultracode run wf_7c72bef9-b11 supplied the [policy header](PowerPolicy.hpp) through Plan, Implement and Verify. Three live agents performed static review in 50.823 seconds using 127,090 input and 1,245 output tokens. Compilation and simulated tests ran separately.
+
+## Freestanding policy build
+
+```sh
+./driverkit/build-policy.zsh
+python3 driverkit/test_verifier.py
+```
+
+The build uses Command Line Tools Clang, its built-in headers, nm and libtool. It does not need the Xcode application, a platform SDK or iig for this isolated component. It produces a [C interface](power_policy.h) and a static library in `local-captures/driverkit-policy/`. The target triple is arm64-apple-driverkit24.0. This is a build target choice, not a claim of tested OS compatibility. The host test executes a separate macOS build of the same source.
+
+The archive exports one operation, `m1power_evaluate`. It returns a policy decision without I/O. M1_READY permits an adapter to request a device transition. The decision alone cannot perform the transition. The archive excludes IOService bindings, driver entry points and all firmware logic. The DriverKit host adapter remains a separate build.
+
+The [object checker](verify_object.py) reads Mach-O metadata with Python's standard library. It verifies architecture, object type and build platform. It does not verify executable behavior, signatures or deployment. The negative tests include a normal macOS object, wrong architecture, invalid platform, truncated commands and invalid counts. REA inspected the generated policy.o as an ARM64 object with zero entry points. SHA-256 was b9b4f9ad23514feecc09e0840f94bc0ce8e80b6556428c0284d4a967a0e63191, session evidence ev_4883a6ef0360a9cd6ed19f6a4c61a2a888621ec9da2d0083420718c05246db8b.
+
+## Can this replace the Mac's controllers?
+
+No. The [controller manifests](../evidence/cpu/driver-dependencies.json) show AppleT8103PMGR and AppleT8103CLPCv3 depend on AppleARMPlatform and ApplePMGR. REA traced [three more platform manifests](../evidence/cpu/platform-dependencies.json). AppleARMPlatform, IOReportFamily and IOSlowAdaptiveClockingFamily declare Root loading and private kernel dependencies. These records describe dependencies and do not specify hardware protocols or the order required to initialize the silicon.
+
+The selected toolchain lacks the DriverKit platform SDK and iig. The local code-signing identity check returned zero valid identities. The check cannot determine anyone's Apple Developer account entitlements. [Apple's DriverKit requirements](https://developer.apple.com/documentation/driverkit/requesting-entitlements-for-driverkit-development) govern deployment. A custom build tool cannot grant those permissions. A signed extension would still need a compatible provider. No CPU clock, voltage or package-limit write path, firmware modification or above-stock operating point has been validated.
+
+Ultracode run wf_0b27aa80-c2f provided the independent object checker with static review in Plan, Implement and Verify. Three live agents used 147,678 input and 3,502 output tokens in 99.614 seconds. Local build and validation ran separately.

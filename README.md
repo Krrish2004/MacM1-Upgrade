@@ -82,3 +82,5 @@ See [the device power interface](driverkit/README.md) for provider state notific
 ## Application power policy library
 
 Build and test with `./sdk/build.zsh`. See the [public C interface, measurements and limits](sdk/README.md). Use `./driverkit/preflight.zsh` to check the separate DriverKit toolchain.
+
+The [freestanding policy build](driverkit/README.md#freestanding-policy-build) produces an ARM64 DriverKit-targeted static archive using Command Line Tools. The archive alone cannot be installed as a driver.

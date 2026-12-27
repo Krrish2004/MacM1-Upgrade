@@ -1,0 +1,45 @@
+[
+  {
+    "id": "ev_6389db740e165a9d58ba07e25e825abc40e4d3dc14d409dacb0c30dff48f2f1c",
+    "identifier": "com.apple.driver.AppleARMPlatform",
+    "package": "KEXT",
+    "required": "Root",
+    "dependencies": [
+      "com.apple.iokit.IOReportFamily",
+      "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+      "com.apple.iokit.IOStorageFamily",
+      "com.apple.kpi.bsd",
+      "com.apple.kpi.iokit",
+      "com.apple.kpi.libkern",
+      "com.apple.kpi.mach",
+      "com.apple.kpi.private",
+      "com.apple.kpi.unsupported"
+    ]
+  },
+  {
+    "id": "ev_1ea5cd6134d9a7ff8c6950488ea2fc9be99f3b38335cdccf2b43774474624622",
+    "identifier": "com.apple.iokit.IOReportFamily",
+    "package": "KEXT",
+    "required": "Root",
+    "dependencies": [
+      "com.apple.kpi.iokit",
+      "com.apple.kpi.libkern",
+      "com.apple.kpi.mach",
+      "com.apple.kpi.private"
+    ]
+  },
+  {
+    "id": "ev_2026c20aadb81587b42ac40fd9ab2a2a19f15de5950079f7583ff7e622dab0ae",
+    "identifier": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+    "package": "KEXT",
+    "required": "Root",
+    "dependencies": [
+      "com.apple.kpi.bsd",
+      "com.apple.kpi.iokit",
+      "com.apple.kpi.libkern",
+      "com.apple.kpi.mach",
+      "com.apple.kpi.private",
+      "com.apple.kpi.unsupported"
+    ]
+  }
+]
