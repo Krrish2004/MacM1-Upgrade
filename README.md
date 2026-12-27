@@ -8,6 +8,20 @@ A local command-line guide for testing reversible changes on an M1 MacBook Air. 
 
 Apply and undo require **MacBookAir10,1** running macOS build **26C91**. The local image is ad-hoc signed. There is no notarized release.
 
+## Install and apply in one command
+
+Run in a local Terminal on the supported Mac with Apple Command Line Tools installed. This downloads and runs the [installer](install.sh) from `main`.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/main/install.sh | /bin/bash
+```
+
+The installer clones the public repo, prepares Rust if needed, builds and tests the app, checks both probes and runs `apply -y`. No GitHub login or sudo required.
+
+**What changes automatically?** If both Dock preferences are absent, the tool disables launch animation, selects scale minimization and restarts the Dock. It takes two 15-second measurements. Seven other steps remain manual. Check for older Dock profiles in other checkouts first.
+
+[Preview without applying, check status or undo](docs/LOCAL-BUILD.md#one-command-installer) · [Build manually](#start-from-a-clone)
+
 ## Measured improvements
 
 | Metric | Improvement |

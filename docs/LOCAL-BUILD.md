@@ -2,6 +2,27 @@
 
 This is a local development image for **MacBookAir10,1, macOS build 26C91**. The native CLI and two prebuilt probes use ad-hoc signatures. This is suitable for local build testing. No Developer ID approval, notarization or distribution qualification is claimed. Respect Gatekeeper decisions.
 
+## One-command installer
+
+Use the [README command](../README.md#install-and-apply-in-one-command) from a native foreground Terminal. If Apple developer tools are missing, run `xcode-select --install`, complete the Apple installer, then retry. The script checks the machine and desktop user before cloning. It uses `gh repo clone` when authenticated and otherwise falls back to Git over HTTPS. Both paths follow the public `main` branch. Only run code from a source you trust.
+
+For a preview, use the following instead. It builds and installs the CLI but skips preference changes.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/main/install.sh | /bin/bash -s -- --plan
+```
+
+Run these individually after installation.
+
+```sh
+"$HOME/Library/Application Support/M1Air/current/m1-air" status
+"$HOME/Library/Application Support/M1Air/current/m1-air" undo
+```
+
+Each run builds in a temporary clone and retains a separate local package under `~/Library/Application Support/M1Air/build.*`. The `current` link selects the latest installation. The journal stays in `v1`. A missing Rust toolchain triggers a checksum-verified rustup download and a private Rust 1.88.0 install under `~/Library/Caches/M1Air`. The installer leaves shell startup files unchanged. Network access is required.
+
+The installer runs the verified CLI from your original working directory so the legacy marker there remains visible. It cannot detect markers in other checkouts. Read the final receipt to distinguish skipped preferences from changes.
+
 **Starting from a fresh clone?** Follow [Build and verify](#build-and-verify) first. The steps below assume you already built the image.
 
 ## Before changing anything
