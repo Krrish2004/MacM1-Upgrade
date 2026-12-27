@@ -24,6 +24,8 @@ The installer clones the public repo, prepares Rust if needed, builds and tests 
 
 ## Measured improvements
 
+![On one 8 GB M1 Air, synthetic CPU time fell from 2.307 s with one worker to 0.410 s with eight. A four-file compile fell from 625 ms to 246 ms with four jobs. Median compressed memory fell from 3015 M to 2503 M after cleanup.](docs/figures/readme.png)
+
 | Metric | Improvement |
 | --- | ---: |
 | [Four-file parallel compilation](docs/RESULTS.md#how-much-time-did-a-parallel-build-save) · 1 → 4 Make jobs | **60.7% less time** |
@@ -34,11 +36,9 @@ These three comparisons came from separate tests on one 8 GB M1 Air. They don’
 
 ## What difference can I expect?
 
-<img width="240" src="docs/figures/air.png" alt="Sculta laptop illustration. Upper bar shows 3015 M of compressed memory before cleanup, lower bar shows 2503 M after.">
-
 **App speedup is unknown.** You may notice less animation when launching or minimizing windows. If your Mac already has ample memory and little background activity, you may see no measurable change.
 
-On one 8 GB Air, median compressed memory fell from **3015 M to 2503 M** after several changes, including stopping idle OrbStack and closing two diagnostic apps. The bars show that **17% reduction**. No one timed an app task during those samples.
+On one 8 GB Air, median compressed memory fell from **3015 M to 2503 M** after several changes, including stopping idle OrbStack and closing two diagnostic apps. No one timed an app task during those samples.
 
 The separate [CPU and power tests](docs/RESULTS.md) show how the same machine handled different worker counts and power sources. The guide leaves clocks, voltage, drivers and battery warnings unchanged.
 

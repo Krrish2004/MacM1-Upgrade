@@ -1,0 +1,5 @@
+# Screen overlay for air.sculta. render.zsh assigns one or eight active tiles.
+# Each lit tile represents a requested worker, not a physical core.
+def tile(x,y) = tilt(plate(45,44,2,5) | move(x,y,5.5))
+def tx(i) = (i%4 - 1.5) * 56
+def ty(i) = 132 - 56*(i//4)
