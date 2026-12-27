@@ -2,6 +2,13 @@
 
 exit_code=0
 
+# Prefer an installed Xcode over standalone CLT only for this process.
+if [[ -z ${DEVELOPER_DIR:-} && $(xcode-select -p 2>/dev/null) == /Library/Developer/CommandLineTools &&
+      -x /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild ]]; then
+    export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+    print -r -- "Using Xcode for this check only."
+fi
+
 missing() {
     print -r -- "$1: unavailable"
     exit_code=1
@@ -22,10 +29,19 @@ else
     missing 'Active developer directory'
 fi
 
-if driverkit_sdk=$(xcrun --sdk driverkit --show-sdk-path 2>/dev/null) && [[ -d $driverkit_sdk ]]; then
+check_version xcodebuild -version
+if driverkit_sdk=$(LC_ALL=C xcrun --sdk driverkit --show-sdk-path 2>&1) && [[ -d $driverkit_sdk ]]; then
     print -r -- "DriverKit SDK: $driverkit_sdk"
+elif [[ $driverkit_sdk == *"not agreed to the Xcode license"* ]]; then
+    for item in "$developer_dir"/Platforms/DriverKit.platform/Developer/SDKs/DriverKit[0-9]*.sdk(N) \
+                "$developer_dir"/Toolchains/XcodeDefault.xctoolchain/usr/bin/iig(N); do
+        print -r -- "Installed: $item"
+    done
+    print -ru2 -- "SDK access blocked. Open Xcode to review the license and finish first launch."
+    exit 1
 else
     missing 'DriverKit SDK'
+    [[ -z $driverkit_sdk ]] || print -ru2 -- "$driverkit_sdk"
 fi
 
 if iig=$(xcrun --sdk driverkit --find iig 2>/dev/null) && [[ -f $iig && -x $iig ]]; then
@@ -34,7 +50,6 @@ else
     missing 'iig'
 fi
 
-check_version xcodebuild -version
 check_version clang++ --version
 
 if macos_sdk=$(xcrun --sdk macosx --show-sdk-path 2>/dev/null) && [[ -d $macos_sdk ]]; then

@@ -63,3 +63,7 @@ No. The [controller manifests](../evidence/cpu/driver-dependencies.json) show Ap
 The selected toolchain lacks the DriverKit platform SDK and iig. The local code-signing identity check returned zero valid identities. The check cannot determine anyone's Apple Developer account entitlements. [Apple's DriverKit requirements](https://developer.apple.com/documentation/driverkit/requesting-entitlements-for-driverkit-development) govern deployment. A custom build tool cannot grant those permissions. A signed extension would still need a compatible provider. No CPU clock, voltage or package-limit write path, firmware modification or above-stock operating point has been validated.
 
 Ultracode run wf_0b27aa80-c2f provided the independent object checker with static review in Plan, Implement and Verify. Three live agents used 147,678 input and 3,502 output tokens in 99.614 seconds. Local build and validation ran separately.
+
+## Xcode installation follow-up
+
+Xcode 27.3 (27C47), DriverKit27.3.sdk and iig were subsequently installed. The system selector still pointed to Command Line Tools. The preflight now prefers /Applications/Xcode.app for its own process when only Command Line Tools are selected and no explicit DEVELOPER_DIR is set. At verification, xcrun reported an unaccepted Xcode license. Finish first launch in Xcode, then rerun `./driverkit/preflight.zsh`. The full DriverKit build and signing remain unverified.
