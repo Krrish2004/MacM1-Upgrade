@@ -1,9 +1,10 @@
-M1 Air • 0.1.0 local development candidate
+M1 Air • 0.1.1 local development candidate
 This image is ad-hoc signed. It is not a notarized public release.
 Run from Terminal as the logged-in desktop user on a MacBook Air M1, build 26C91.
 
 Preview    /Volumes/M1Air/m1-air plan
 Guide      /Volumes/M1Air/m1-air apply
+No prompts /Volumes/M1Air/m1-air apply -y
 Review     /Volumes/M1Air/m1-air status
 Restore    /Volumes/M1Air/m1-air undo
 Details    /Volumes/M1Air/m1-air --help

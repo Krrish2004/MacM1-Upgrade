@@ -1,4 +1,4 @@
-# M1 Air 0.1.0 local candidate
+# M1 Air 0.1.1 local candidate
 
 This is a local development image for **MacBookAir10,1, macOS build 26C91**. The native CLI and two prebuilt probes use ad-hoc signatures. This is suitable for local build testing. No Developer ID approval, notarization or distribution qualification is claimed. Respect Gatekeeper decisions.
 
@@ -11,6 +11,14 @@ Open the locally built disk image. In Terminal, use the name of its mounted volu
 ```
 
 From the build checkout you can also run `./dist/current/M1Air/m1-air apply`. The image contains the Rust runtime code and native probes, and needs only macOS system components. Developer programs are unnecessary to **use** the package. A fresh source checkout requires a build. Local build outputs are ignored by Git.
+
+To accept all eligible automatic actions in one go, run this in a local foreground Terminal from the built checkout.
+
+```sh
+./dist/current/M1Air/m1-air apply -y
+```
+
+The aliases `-y` and `--yes` work before or after `apply` and `undo`. The flag accepts the Dock restart and a 15-second measurement before and after a fresh eligible change. Existing, managed and legacy settings remain protected. Check for legacy profiles in other checkouts yourself before using this flag. No prompts appear. Manual actions are listed without changing their confirmation records. Keep your original settings if you make manual changes independently. `undo -y` restores owned Dock changes and leaves manual reminders intact, returning 1 when they still need attention. Run interactive `undo` to review and clear them.
 
 - Run without arguments to preview. `status` shows recorded choices. Add `--json` for automation. `doctor` checks the local model and helper digests.
 - Run `apply` from a local foreground Terminal as the logged-in desktop user. Every question defaults to no. Confirm only settings whose current state you know. Skip missing controls, managed preferences and uncertain workload checks.

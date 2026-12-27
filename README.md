@@ -2,7 +2,7 @@
 
 **M1 Air local candidate** · [Run, build and recover](docs/LOCAL-BUILD.md) · [Original decisions](docs/M1-AIR-PLAN.md) · [Tooling design](docs/RUST-TOOLS-PLAN.md)
 
-After building and opening the local image, start the nine-action guide with `/Volumes/M1Air/m1-air apply`. The local build targets MacBookAir10,1 on build 26C91. It is ad-hoc signed and has not been notarized. This repository has no published release yet.
+After building and opening the local image, start the nine-action guide with `/Volumes/M1Air/m1-air apply`. Use `/Volumes/M1Air/m1-air apply -y` to accept eligible automatic steps without prompts. Manual actions remain a checklist. The local build targets MacBookAir10,1 on build 26C91. It is ad-hoc signed and has not been notarized. This repository has no published release yet.
 
 **27 December 2026 · macOS 27.3.1 · MacBookAir10,1 · 8 GB unified memory**
 

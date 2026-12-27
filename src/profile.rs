@@ -284,38 +284,89 @@ fn manual(j: &mut Journal, dir: &Path, index: usize, apply: bool) -> R<bool> {
         Ok(false)
     }
 }
-pub fn interactive(apply: bool) -> R<i32> {
+// Consent is not evidence that a manual action has actually happened.
+fn checklist(j: &Journal, apply: bool) -> bool {
+    let mut complete = true;
+    for offset in 0..MANUAL.len() {
+        let index = if apply {
+            offset
+        } else {
+            MANUAL.len() - 1 - offset
+        };
+        let (id, name, _, target, hint) = MANUAL[index];
+        match j.manual.get(id) {
+            Some(m) if !apply => {
+                println!("{id} {name}: review original state ({}). Reminder retained. Use interactive undo to clear it.",m.prior);
+                complete = false;
+            }
+            Some(m) if m.stage == Stage::Confirmed => {}
+            old => {
+                if old.is_some() {
+                    complete = false;
+                }
+                println!("{id} {name} → {target}. {hint}");
+                if id == "O1" {
+                    println!("Only if no running VMs, running or paused containers, Swarm, Kubernetes, builds or dependent clients. Skip if uncertain.");
+                }
+            }
+        }
+    }
+    complete
+}
+
+pub fn execute(apply: bool, yes: bool) -> R<i32> {
     let build = eligible()?;
     session()?;
     println!("No password needed. Skip unavailable, managed or uncertain actions. Search Accessibility in your language.");
-    if !ask("Continue with individual choices?")? {
+    if !yes && !ask("Continue with individual choices?")? {
         return Ok(0);
     }
     let dir = store(true)?;
     let _lock = lock(&dir)?;
     let mut j = Journal::read(&dir, &build)?;
     let mut complete = true;
-    let baseline =
-        if apply && ask("Collect an optional 15-second private baseline and repeat afterwards?")? {
-            Some(crate::metrics::capture(15)?)
-        } else {
-            None
-        };
-    if !apply {
+    let old_profile = legacy();
+    if yes {
+        println!("Automatic choices accepted. Manual checklist only. No recorded confirmations will change.");
+        complete = checklist(&j, apply);
+    }
+    let measure = if !apply {
+        false
+    } else if yes {
+        // Avoid a 30-second delay when the pair is ineligible or already set.
+        !old_profile
+            && !j.dock.active()
+            && Dock.get(0)? == crate::dock::Value::Absent
+            && Dock.get(1)? == crate::dock::Value::Absent
+    } else {
+        ask("Collect an optional 15-second private baseline and repeat afterwards?")?
+    };
+    let baseline = if measure {
+        println!("Collecting a 15-second baseline…");
+        Some(crate::metrics::capture(15)?)
+    } else {
+        None
+    };
+    if !apply && !yes {
         for index in (0..MANUAL.len()).rev() {
             complete &= manual(&mut j, &dir, index, false)?
         }
     }
-    if legacy() || !ask("Confirmed no legacy checkout still manages these Dock settings?")? {
+    if old_profile
+        || legacy()
+        || (!yes && !ask("Confirmed no legacy checkout still manages these Dock settings?")?)
+    {
         println!("D1/D2 skipped. Review the old checkout's dock-profile.zsh and ownership first.");
         if j.dock.active() {
             complete = false
         }
-    } else if ask(if apply {
-        "Apply both Dock settings if absent? This restarts your Dock."
-    } else {
-        "Undo owned Dock settings? This may restart your Dock."
-    })? {
+    } else if yes
+        || ask(if apply {
+            "Apply both Dock settings if absent? This restarts your Dock."
+        } else {
+            "Undo owned Dock settings? This may restart your Dock."
+        })?
+    {
         let mut pair = j.dock.clone();
         let msg = pair.transact(&Dock, apply, |p| {
             j.dock = p.clone();
@@ -325,12 +376,13 @@ pub fn interactive(apply: bool) -> R<i32> {
     } else {
         println!("D1/D2 skipped.")
     }
-    if apply {
+    if apply && !yes {
         for index in 0..MANUAL.len() {
             complete &= manual(&mut j, &dir, index, true)?
         }
     }
     if let Some(before) = baseline {
+        println!("Collecting a 15-second follow-up…");
         let after = crate::metrics::capture(15)?;
         println!("{}", crate::metrics::compare(&before, &after)?)
     }
@@ -388,6 +440,26 @@ pub fn print_plan() -> R<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn checklist_never_creates_verifications_or_clears_undo_records() {
+        let mut j = Journal::empty("26C91");
+        assert!(checklist(&j, true));
+        assert!(j.manual.is_empty());
+        j.manual.insert(
+            "A1".into(),
+            Reminder {
+                prior: "off".into(),
+                target: "on".into(),
+                stage: Stage::Pending,
+            },
+        );
+        assert!(!checklist(&j, true));
+        assert_eq!(j.manual["A1"].stage, Stage::Pending);
+        j.manual.get_mut("A1").unwrap().stage = Stage::Confirmed;
+        assert!(checklist(&j, true));
+        assert!(!checklist(&j, false));
+        assert_eq!(j.manual["A1"].stage, Stage::Confirmed);
+    }
     #[test]
     fn journal_roundtrip_and_exclusive_lock() {
         let dir = std::env::temp_dir().join(format!("m1air-test-{}-{}", std::process::id(), now()));

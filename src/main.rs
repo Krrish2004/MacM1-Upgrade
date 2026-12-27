@@ -18,7 +18,8 @@ use std::{
 type R<T> = Result<T, String>;
 const HELP: &str = "M1 Air • local candidate
   plan | status | doctor [--json]     Read-only checks
-  apply | undo                        Guided local choices and recovery
+  apply | undo [-y | --yes]           Guided local choices and recovery
+  -y accepts automatic steps without prompts. Manual steps remain a checklist.
   measure snapshot | gpu [1..60] | capture [--seconds 1..300] | bench | check
   measure capture --seconds N --export NEW_DIR   Also saves process names
   compare BEFORE.json AFTER.json      Compare equal duration on the same source
@@ -139,6 +140,28 @@ fn read(path: &str) -> R<String> {
 fn display(v: &Value) {
     println!("{}", serde_json::to_string_pretty(v).unwrap())
 }
+fn profile_action(args: &[&str]) -> Option<(bool, bool)> {
+    match args {
+        [action @ ("apply" | "undo")] => Some((*action == "apply", false)),
+        [action @ ("apply" | "undo"), "-y" | "--yes"]
+        | ["-y" | "--yes", action @ ("apply" | "undo")] => Some((*action == "apply", true)),
+        _ => None,
+    }
+}
+
+#[test]
+fn yes_flag_only_for_profile_commands() {
+    assert_eq!(profile_action(&["apply"]), Some((true, false)));
+    assert_eq!(profile_action(&["undo"]), Some((false, false)));
+    for flag in ["-y", "--yes"] {
+        assert_eq!(profile_action(&["apply", flag]), Some((true, true)));
+        assert_eq!(profile_action(&[flag, "undo"]), Some((false, true)));
+        assert_eq!(profile_action(&[flag]), None);
+        assert_eq!(profile_action(&["status", flag]), None);
+        assert_eq!(profile_action(&["apply", flag, flag]), None);
+    }
+}
+
 fn cli() -> R<i32> {
     let mut os = env::args_os().skip(1).collect::<Vec<_>>();
     if os.first().is_some_and(|x| x == "run") {
@@ -158,6 +181,24 @@ fn cli() -> R<i32> {
     let parse = |p: &str| -> R<Value> {
         serde_json::from_str(&read(p)?).map_err(|_| "Invalid capture JSON".into())
     };
+    if let Some((apply, yes)) = profile_action(&args) {
+        profile::session()?;
+        profile::eligible()?;
+        check()?;
+        scale()?;
+        if json_mode {
+            return Err("Use --json for read-only checks".into());
+        }
+        profile::print_plan()?;
+        return match profile::execute(apply, yes) {
+            Err(e) if e == "Cancelled" => Ok(130),
+            Err(e) => {
+                eprintln!("{e} • review status and undo.");
+                Ok(1)
+            }
+            v => v,
+        };
+    }
     let result = match args.as_slice() {
         ["--help"] | ["-h"] => {
             println!("{HELP}");
@@ -170,24 +211,6 @@ fn cli() -> R<i32> {
         [] | ["plan"] | ["status"] => profile::preview()?,
         ["doctor"] => {
             json!({"version":env!("CARGO_PKG_VERSION"),"supported_candidate":profile::eligible().is_ok(),"check_probe":check().is_ok(),"scale_probe":scale().is_ok(),"profile":profile::preview()?})
-        }
-        ["apply"] | ["undo"] => {
-            profile::session()?;
-            profile::eligible()?;
-            check()?;
-            scale()?;
-            if json_mode {
-                return Err("Use --json for read-only checks".into());
-            }
-            profile::print_plan()?;
-            return match profile::interactive(args[0] == "apply") {
-                Err(e) if e == "Cancelled" => Ok(130),
-                Err(e) => {
-                    eprintln!("{e} • review status and undo.");
-                    Ok(1)
-                }
-                v => v,
-            };
         }
         ["measure", "snapshot"] => metrics::snapshot(),
         ["measure", "gpu"] => metrics::gpus(10)?,
