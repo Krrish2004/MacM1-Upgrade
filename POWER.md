@@ -12,8 +12,9 @@ Run `./compare-power.zsh` on each power source with similar foreground activity.
 | [AC after Dock changes](evidence/power-review/ac-profile.txt) | 584.0 ms | 789.85 ms |
 | [Battery](evidence/power-review/battery.txt) | 591.9 ms | 845.6 ms |
 | [Battery repeat](evidence/power-review/battery-repeat.txt) | 572.7 ms | 834.9 ms |
+| [AC reconnected](evidence/power-review/ac-reconnected.txt) | 567.0 ms | 784.7 ms |
 
-Pooling individual passes by source gives AC medians of 578.45 and 813.30 ms. Battery medians were 582.25 and 837.15 ms, or 0.66% and 2.93% longer. Both AC trials preceded the battery trials. Only the second AC trial used the same Dock settings as the battery runs. Background work, scheduling and test order were uncontrolled. The timing ranges overlap. These are short arithmetic tests at full charge, with no sustained workload, low-charge test, GPU benchmark or real build timing. They cannot measure an animation improvement.
+Pooling only passes with matching Dock settings, AC runs before and after unplugging gave medians of 574.95 and 784.70 ms. Battery medians were 582.25 and 837.15 ms, or 1.27% and 6.68% longer. The first AC run is excluded from this comparison because it preceded the preferences change. Background work, scheduling and test order were uncontrolled. The timing ranges overlap. These are short arithmetic tests at full charge, with no sustained workload, low-charge test, GPU benchmark or real build timing. They cannot measure an animation improvement.
 
 All samples showed nominal thermal state (0), Low Power Mode off and eight active processors. IOPMCopyCPUPowerStatus and IOPMGetThermalWarningLevel returned kIOReturnNotFound. Missing published values leave instantaneous limits unknown. pmset reported no thermal or performance warning. powermetrics required root and was not run with elevated privileges. A three-hour log query for CPU speed and scheduler keys, thermal pressure and battery health in powerd, thermalmonitord and kernel returned no matching entries.
 
