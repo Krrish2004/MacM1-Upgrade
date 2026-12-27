@@ -1,0 +1,67 @@
+[
+  {
+    "id": "ev_c52ddc3709ffe09f5caf6f2bff3bee05ae79efd86a1511d9455eba43073172ab",
+    "identifier": "com.apple.driver.ApplePMGR",
+    "package": "KEXT",
+    "required": "Root",
+    "dependencies": [
+      "com.apple.driver.AppleARMPlatform",
+      "com.apple.iokit.IOReportFamily",
+      "com.apple.kpi.bsd",
+      "com.apple.kpi.iokit",
+      "com.apple.kpi.libkern",
+      "com.apple.kpi.mach",
+      "com.apple.kpi.private",
+      "com.apple.kpi.unsupported"
+    ],
+    "matches": []
+  },
+  {
+    "id": "ev_c93bf7a4667d36d3d95652a7aa2bf1718fe9f31c5e981d7af5f4f5ea2f205734",
+    "identifier": "com.apple.driver.AppleT8103PMGR",
+    "package": "KEXT",
+    "dependencies": [
+      "com.apple.driver.AppleARMPlatform",
+      "com.apple.driver.ApplePMGR",
+      "com.apple.kec.Libm",
+      "com.apple.kpi.bsd",
+      "com.apple.kpi.iokit",
+      "com.apple.kpi.libkern",
+      "com.apple.kpi.mach",
+      "com.apple.kpi.private",
+      "com.apple.kpi.unsupported"
+    ],
+    "matches": [
+      {
+        "name": "pmgr1,t8103",
+        "service": "AppleT8103PMGR",
+        "provider": "AppleARMIODevice"
+      }
+    ]
+  },
+  {
+    "id": "ev_16295d7f9ec86854c769509cc9cc8a604bb7df54c8717124d4899bf090a48d1c",
+    "identifier": "com.apple.driver.AppleT8103CLPCv3",
+    "package": "KEXT",
+    "dependencies": [
+      "com.apple.driver.AppleARMPlatform",
+      "com.apple.driver.ApplePMGR",
+      "com.apple.iokit.IOReportFamily",
+      "com.apple.iokit.IOSurface",
+      "com.apple.kec.Libm",
+      "com.apple.kpi.bsd",
+      "com.apple.kpi.iokit",
+      "com.apple.kpi.libkern",
+      "com.apple.kpi.mach",
+      "com.apple.kpi.private",
+      "com.apple.kpi.unsupported"
+    ],
+    "matches": [
+      {
+        "name": "clpc,t8103",
+        "service": "AppleCLPC",
+        "provider": "ApplePMGRNub"
+      }
+    ]
+  }
+]

@@ -78,3 +78,7 @@ Run `python3 test-m1-power.py` for simulated policy writes, verification failure
 ## DriverKit service API
 
 See [the device power interface](driverkit/README.md) for provider state notifications, low-power requests and host tests. CPU clock, voltage and package power writes are unsupported.
+
+## Application power policy library
+
+Build and test with `./sdk/build.zsh`. See the [public C interface, measurements and limits](sdk/README.md). Use `./driverkit/preflight.zsh` to check the separate DriverKit toolchain.
