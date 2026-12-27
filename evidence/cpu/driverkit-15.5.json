@@ -1,0 +1,23 @@
+{
+  "sdk": "MacOSX15.5.sdk",
+  "device_states": {
+    "kIOServicePowerCapabilityOff": "0x00000000",
+    "kIOServicePowerCapabilityOn": "0x00000002",
+    "kIOServicePowerCapabilityLow": "0x00010000"
+  },
+  "matching_exports": [
+    "__ZN9IOService13SetPowerStateEjPFiP15OSMetaClassBase5IORPCE",
+    "__ZN9IOService16ChangePowerStateEjPFiP15OSMetaClassBase5IORPCE",
+    "__ZN9IOService16SetPowerOverrideEbPFiP15OSMetaClassBase5IORPCE",
+    "__ZN9IOService18RequireMaxBusStallEyPFiP15OSMetaClassBase5IORPCE",
+    "__ZN9IOService18SetPowerState_ImplEj",
+    "__ZN9IOService20SetPowerState_InvokeE5IORPCP15OSMetaClassBasePFiS2_jE",
+    "__ZN9IOService23ChangePowerState_InvokeE5IORPCP15OSMetaClassBasePFiS2_jE",
+    "__ZN9IOService23SetPowerOverride_InvokeE5IORPCP15OSMetaClassBasePFiS2_bE",
+    "__ZN9IOService25RequireMaxBusStall_InvokeE5IORPCP15OSMetaClassBasePFiS2_yE",
+    "_clock_get_calendar_microtime",
+    "_clock_get_calendar_nanotime",
+    "_clock_get_system_nanotime",
+    "_clock_interval_to_deadline"
+  ]
+}
