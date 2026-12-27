@@ -56,3 +56,21 @@ Run `./cpu-states.py` on MacBookAir10,1 to inspect the frequency entries and pow
 The [observed frequency tables](evidence/cpu/states.txt) came separately from IODeviceTree under pmgr. The parser checks the observed 28-byte domain records for ECPU (1) and PCPU (5) and reads the first little-endian word of each eight-byte SRAM state entry as hertz. This model-specific interpretation gives top entries of 2,064 and 3,204 MHz. Entries do not guarantee a sustained frequency or prove a hardware ceiling.
 
 Low Power Mode was off on both sources. The captured machine offered no overclock control through pmset. Apple's [power mode compatibility list](https://support.apple.com/en-ie/101613) excludes this model from High Power Mode. No clock, voltage, driver or thermal setting was changed.
+
+## M1 power and build controls
+
+[The controller](m1-power) runs in user space on MacBookAir10,1. It does not install a driver or change clock, voltage or package wattage limits.
+
+```sh
+./m1-power status
+./m1-power mode ac normal
+./m1-power mode battery low
+./m1-power run 4 -- make
+./m1-power run 8 -- cmake --build build
+```
+
+Mode commands preview changes unless you append `--apply`. Applying uses sudo for Apple's pmset and persists for the selected power source. The tool prints the restore command first. Both sources were already in normal mode. Low mode conserves energy. Normal mode disables Low Power Mode and leaves frequency selection to macOS.
+
+Use run inside the relevant project. It adds -j to make or gmake. For other commands it sets CMAKE_BUILD_PARALLEL_LEVEL, CARGO_BUILD_JOBS and RAYON_NUM_THREADS in the child environment. Commands that ignore those variables will not change. Avoid conflicting job flags. On this 8 GB machine, compare four and eight workers on your actual task. These hints cannot make serial code parallel.
+
+Run `python3 test-m1-power.py` for simulated policy writes, verification failures and a child environment check. Actual privileged mode writes have not been tested. The [driver notes](evidence/cpu/interface-review.md) explain the hardware boundary.

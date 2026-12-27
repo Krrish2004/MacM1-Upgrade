@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Power policy and parallel build controls for MacBookAir10,1."""
+import argparse
+import os
+import subprocess
+import sys
+
+PMSET = "/usr/bin/pmset"
+SOURCES = {"ac": ("AC Power:", "-c"), "battery": ("Battery Power:", "-b")}
+MODES = {"normal": "0", "low": "1"}
+
+
+def read(*cmd):
+    return subprocess.check_output(cmd, text=True).strip()
+
+
+def policies():
+    lines = read(PMSET, "-g", "custom").splitlines()
+    result = {}
+    source = None
+    for row in lines:
+        if row.endswith(":"):
+            source = next((k for k, (label, _) in SOURCES.items() if row == label), None)
+        fields = row.split()
+        if source and len(fields) == 2 and fields[0] == "lowpowermode":
+            result[source] = next(k for k, v in MODES.items() if v == fields[1])
+    if result.keys() != SOURCES.keys():
+        raise ValueError("Power settings unavailable on this system")
+    return result
+
+
+def set_mode(source, mode, apply):
+    before = policies()
+    if before[source] == mode:
+        print(f"{source} already uses {mode}. No change.")
+        return
+    if "lowpowermode" not in read(PMSET, "-g", "cap").split():
+        raise ValueError("Low Power Mode capability unavailable")
+    command = ["/usr/bin/sudo", PMSET, SOURCES[source][1], "lowpowermode", MODES[mode]]
+    print("Restore with ./m1-power mode", source, before[source], "--apply", flush=True)
+    if not apply:
+        print("Preview only:", *command)
+        return
+    subprocess.run(command, check=True)
+    if policies() != {**before, source: mode}:
+        raise ValueError("Power settings differ from the expected result. Check status.")
+    print(f"Verified {source} mode = {mode}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("status")
+    mode = actions.add_parser("mode", help="Preview one source's persistent policy change")
+    mode.add_argument("source", choices=SOURCES)
+    mode.add_argument("setting", choices=MODES)
+    mode.add_argument("--apply", action="store_true", help="Apply using sudo pmset")
+    build = actions.add_parser("run", help="Set parallelism for one build or numerical job")
+    build.add_argument("jobs", type=int, choices=range(1, 9))
+    build.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    if sys.platform != "darwin" or read("/usr/sbin/sysctl", "-n", "hw.model") != "MacBookAir10,1":
+        parser.error("This tool targets MacBookAir10,1 only")
+    if args.action == "status":
+        print(read(PMSET, "-g", "batt").splitlines()[0])
+        print("Active CPUs:", read("/usr/sbin/sysctl", "-n", "hw.activecpu"))
+        for key, value in policies().items():
+            print(key, value)
+        print(read(PMSET, "-g", "therm"))
+    elif args.action == "mode":
+        set_mode(args.source, args.setting, args.apply)
+    else:
+        cmd = args.command
+        if cmd[:1] == ["--"]:
+            cmd = cmd[1:]
+        if not cmd:
+            parser.error("Provide a command to run")
+        if os.geteuid() == 0:
+            parser.error("Run workload commands without sudo")
+        env = os.environ.copy()
+        if os.path.basename(cmd[0]) in ("make", "gmake"):
+            cmd.insert(1, f"-j{args.jobs}")
+        else:
+            for name in ("CMAKE_BUILD_PARALLEL_LEVEL", "CARGO_BUILD_JOBS", "RAYON_NUM_THREADS"):
+                env[name] = str(args.jobs)
+        os.execvpe(cmd[0], cmd, env)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, StopIteration, subprocess.CalledProcessError) as exc:
+        sys.exit(f"Power controller failed: {exc or 'unrecognized policy value'}")
