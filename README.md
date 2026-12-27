@@ -2,8 +2,9 @@
 
 **27 December 2026 · macOS 27.3.1 · MacBookAir10,1 · 8 GB unified memory**
 
-The Mac had CPU headroom throughout the samples. The strongest leads were short bursts of background work and recurring display updates. No confirmed slowdown was timestamped during recording, so the cause remains open. No drivers, services or system preferences were changed.
+The Mac had CPU headroom throughout the samples. The strongest leads were short bursts of background work and recurring display updates. No confirmed slowdown was timestamped during recording, so the cause remains open. The follow-up changed two Dock animation preferences. Drivers, services and battery protections were left unchanged.
 
+- [Power comparison and rollback](POWER.md) · [Verified medians](evidence/power-review/summary.csv) · [Power service REA evidence](evidence/power-review/rea.tsv)
 - [Investigation and ranked experiments](INVESTIGATION.md)
 - [REA binary identities and hashes](evidence/2026-12-27/rea.tsv)
 - [Original recorder test](evidence/2026-12-27/recorder-test/) with trailing whitespace removed

@@ -16,6 +16,18 @@ Run `./compare-power.zsh` on each power source with similar foreground activity.
 
 Pooling only passes with matching Dock settings, AC runs before and after unplugging gave medians of 574.95 and 784.70 ms. Battery medians were 582.25 and 837.15 ms, or 1.27% and 6.68% longer. The first AC run is excluded from this comparison because it preceded the preferences change. Background work, scheduling and test order were uncontrolled. The timing ranges overlap. These are short arithmetic tests at full charge, with no sustained workload, low-charge test, GPU benchmark or real build timing. They cannot measure an animation improvement.
 
+### Reproduce the comparison
+
+The [summary CSV](evidence/power-review/summary.csv) uses individual passes across the two matching runs per source. Each source contributes six single-job timings and twelve eight-job timings. The percentage is 100 × (battery median − AC median) / AC median. Positive values mean the same work took longer on battery.
+
+Run the following from the repository root with Python 3. The [verification script](summarize-power.py) checks both source labels and all 45 recorded passes, including the excluded baseline. It reads only the archived files. A successful comparison prints no differences.
+
+```sh
+python3 summarize-power.py | diff -u evidence/power-review/summary.csv -
+```
+
+### Limits of the measurements
+
 All samples showed nominal thermal state (0), Low Power Mode off and eight active processors. IOPMCopyCPUPowerStatus and IOPMGetThermalWarningLevel returned kIOReturnNotFound. Missing published values leave instantaneous limits unknown. pmset reported no thermal or performance warning. powermetrics required root and was not run with elevated privileges. A three-hour log query for CPU speed and scheduler keys, thermal pressure and battery health in powerd, thermalmonitord and kernel returned no matching entries.
 
 ## Battery and driver evidence
