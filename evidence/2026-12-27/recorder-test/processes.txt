@@ -1,0 +1,72 @@
+Processes: 571 total, 3 running, 568 sleeping, 2614 threads
+2026/12/27 06:56:03
+Load Avg: 3.06, 3.16, 2.83
+CPU usage: 8.44% user, 3.98% sys, 87.57% idle
+SharedLibs: 341M resident, 62M data, 138M linkedit.
+MemRegions: 32 total, 560K resident, 150M private, 1077M shared.
+PhysMem: 7553M used (1480M wired, 1965M compressor), 82M unused.
+VM: 262T vsize, 57G framework vsize, 10577(0) swapins, 66324(0) swapouts.
+Networks: packets: 2082101/2479M in, 393861/102M out.
+Disks: 3105086/72G read, 2332794/61G written.
+
+PID    COMMAND          %CPU MEM    STATE
+409    WindowServer     24.3 412M   running
+1178   Terminal         16.1 272M-  sleeping
+612    WindowManager    8.0  14M    sleeping
+7293   codex            6.4  28M    sleeping
+7712   codex            6.1  27M    sleeping
+0      kernel_task      6.0  25M    running
+10167  top              5.4  4336K+ running
+1236   com.apple.WebKit 4.6  790M   sleeping
+1222   com.apple.WebKit 2.1  51M+   sleeping
+412    cfprefsd         1.4  4448K+ sleeping
+1210   Safari           1.1  493M   sleeping
+533    com.apple.Driver 0.9  29M    sleeping
+Processes: 572 total, 2 running, 570 sleeping, 2619 threads
+2026/12/27 06:56:04
+Load Avg: 3.13, 3.17, 2.84
+CPU usage: 10.41% user, 5.50% sys, 84.7% idle
+SharedLibs: 341M resident, 62M data, 138M linkedit.
+MemRegions: 79 total, 2160K resident, 150M private, 1083M shared.
+PhysMem: 7557M used (1511M wired, 1964M compressor), 78M unused.
+VM: 262T vsize, 57G framework vsize, 10577(0) swapins, 66324(0) swapouts.
+Networks: packets: 2082104/2479M in, 393863/102M out.
+Disks: 3105395/72G read, 2332795/61G written.
+
+PID    COMMAND          %CPU MEM    STATE
+409    WindowServer     24.0 411M-  sleeping
+1178   Terminal         19.8 303M+  sleeping
+7712   codex            7.2  27M    sleeping
+7293   codex            7.1  28M    sleeping
+0      kernel_task      6.6  25M-   running
+612    WindowManager    6.1  14M    sleeping
+450    runningboardd    5.6  11M-   sleeping
+595    mds_stores       5.3  23M+   sleeping
+1236   com.apple.WebKit 4.5  790M-  sleeping
+10167  top              3.7  4368K+ running
+1222   com.apple.WebKit 2.1  51M    sleeping
+533    com.apple.Driver 2.0  29M    sleeping
+Processes: 569 total, 2 running, 567 sleeping, 2623 threads
+2026/12/27 06:56:05
+Load Avg: 3.13, 3.17, 2.84
+CPU usage: 9.65% user, 4.10% sys, 86.24% idle
+SharedLibs: 341M resident, 62M data, 138M linkedit.
+MemRegions: 0 total, 0B resident, 150M private, 1083M shared.
+PhysMem: 7553M used (1510M wired, 1964M compressor), 83M unused.
+VM: 261T vsize, 57G framework vsize, 10577(0) swapins, 66324(0) swapouts.
+Networks: packets: 2082131/2479M in, 393922/102M out.
+Disks: 3105396/72G read, 2332797/61G written.
+
+PID    COMMAND          %CPU MEM    STATE
+409    WindowServer     21.2 412M+  sleeping
+1178   Terminal         16.3 303M   sleeping
+3740   OrbStack Helper  13.6 516M+  sleeping
+7293   codex            7.3  28M    sleeping
+7712   codex            7.1  27M    sleeping
+612    WindowManager    7.0  14M    sleeping
+1236   com.apple.WebKit 6.3  790M   sleeping
+0      kernel_task      5.4  25M    running
+10167  top              3.4  4368K  running
+1222   com.apple.WebKit 3.1  51M    sleeping
+533    com.apple.Driver 1.9  29M    sleeping
+1210   Safari           1.5  493M   sleeping
