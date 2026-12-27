@@ -8,10 +8,14 @@ fail() {
     exit 1
 }
 
+rust_ready() {
+    [[ $(rustc --version 2>/dev/null) == "rustc 1.88.0 "* ]] &&
+        [[ $(cargo --version 2>/dev/null) == "cargo 1.88.0 "* ]] &&
+        rustfmt --version >/dev/null 2>&1
+}
+
 prepare_rust() {
-    if command -v cargo >/dev/null && command -v rustc >/dev/null &&
-        [[ $(rustc --version 2>/dev/null) == "rustc 1.88.0 "* ]] &&
-        cargo --version >/dev/null 2>&1; then
+    if rust_ready; then
         return
     fi
     # Isolate the fallback from the user's default toolchain and shell startup.
@@ -32,6 +36,7 @@ prepare_rust() {
     fi
     "$CARGO_HOME/bin/rustup" toolchain install 1.88.0 --profile minimal --component rustfmt --no-self-update
     export RUSTUP_TOOLCHAIN=1.88.0
+    rust_ready || fail 'Rust 1.88.0, Cargo or rustfmt unavailable after setup.'
 }
 
 main() {
@@ -74,6 +79,8 @@ main() {
             "https://github.com/$repo.git" "$source"
     fi
     if [[ -n $revision ]]; then
+        /usr/bin/git -C "$source" cat-file -e "$revision^{commit}" 2>/dev/null ||
+            fail "Pinned commit $revision is unavailable. No build started."
         /usr/bin/git -C "$source" checkout --quiet --detach "$revision"
         [[ $(/usr/bin/git -C "$source" rev-parse HEAD) == "$revision" ]] || fail 'Revision mismatch.'
     fi
