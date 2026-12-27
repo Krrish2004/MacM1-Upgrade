@@ -1,6 +1,6 @@
-# M1 Air
+# ALL MAC OS MACHINES
 
-A local command-line guide for testing reversible changes on an M1 MacBook Air. Preview the settings, measure a workload and keep a record of what to restore.
+A local command-line guide for testing reversible changes on an  MacBook AND MACHINES RUNNING MAC OS . Preview the settings, measure a workload and keep a record of what to restore.
 
 [Build and recover](docs/LOCAL-BUILD.md) · [Performance results](docs/RESULTS.md) · [All documentation](docs/README.md)
 
