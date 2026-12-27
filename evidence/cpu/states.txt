@@ -1,0 +1,10 @@
+Device-tree frequency entries in MHz (not live clocks)
+ECPU 600 972 1332 1704 2064
+PCPU 600 828 1056 1284 1500 1728 1956 2184 2388 2592 2772 2988 3096 3144 3204
+Battery Power:
+lowpowermode         0
+AC Power:
+lowpowermode         0
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded

@@ -46,3 +46,13 @@ The later [display changes](POWER.md#follow-up-on-service-status-and-display-set
 Run `./test-dock-profile.zsh` to test the Dock script with a temporary preference file and a simulated restart. Tests cover repeated calls, an existing profile, preserving custom settings, an interrupted apply and a read failure after a successful write. Retry the same command after resolving a temporary error. Retain the local marker and journal during recovery.
 
 See [performance changes, measurements and rollback](OPTIMIZATION.md) for the subsequent memory and background activity review.
+
+## M1 CPU frequency check
+
+Run `./cpu-states.py` on MacBookAir10,1 to inspect the frequency entries and power settings. The optional `./cpu-states.py --live` asks sudo to run only Apple's powermetrics for five samples. The live path requires local administrator authentication and was not tested with privileges.
+
+[REA bundle inspection](evidence/cpu/rea.tsv) identified the ApplePMGR, AppleT8103PMGR and AppleT8103CLPCv3 driver metadata. The latter matches AppleCLPC on ApplePMGRNub. The installed bundles lacked standalone executables. The inspection covered their property lists, not kernel code. Loaded driver and IORegistry checks confirmed the platform matches.
+
+The [observed frequency tables](evidence/cpu/states.txt) came separately from IODeviceTree under pmgr. The parser checks the observed 28-byte domain records for ECPU (1) and PCPU (5) and reads the first little-endian word of each eight-byte SRAM state entry as hertz. This model-specific interpretation gives top entries of 2,064 and 3,204 MHz. Entries do not guarantee a sustained frequency or prove a hardware ceiling.
+
+Low Power Mode was off on both sources. The captured machine offered no overclock control through pmset. Apple's [power mode compatibility list](https://support.apple.com/en-ie/101613) excludes this model from High Power Mode. No clock, voltage, driver or thermal setting was changed.
