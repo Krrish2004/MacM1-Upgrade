@@ -19,6 +19,29 @@ Each column represents one 15-second capture. For the medians, use the 15 nonemp
 
 [Recorded intervals](../evidence/optimization/intervals.csv) · [Actions and restoration](../OPTIMIZATION.md)
 
+## How much time did a parallel build save?
+
+We compiled four files from this repository with [m1-power](../m1-power) and Make. Four jobs finished sooner in all six pairs. Each run produced the same four byte-identical object files.
+
+| Make jobs | Measured runs | Median elapsed | Range |
+| ---: | ---: | ---: | ---: |
+| 1 | 6 | 625 ms | 618–630 ms |
+| 4 | 6 | 246 ms | 243–247 ms |
+
+Changing only the requested job count saved **379 ms (60.7%)** using unrounded medians. This is a short clean compile with warm caches. A full build may spend more time linking, waiting for dependencies or running out of memory.
+
+### Reproduce the build comparison
+
+On an M1 Air with Python 3 and Apple Command Line Tools, run the following from the repository root. The script uses temporary directories and leaves power settings unchanged.
+
+```sh
+python3 tools/build_trials.py
+```
+
+The [runner](../tools/build_trials.py) warms up once per job count, then alternates the order of one and four jobs across six pairs. Each trial times the wrapper, Make and Clang. It excludes setup, output validation, linking and packaging. The [Makefile](../tools/build-trials.mk) compiles the two power probes, SDK implementation and SDK test. The runner discards results if the power source differs at a check or the objects differ.
+
+The [saved run](../evidence/hardware/build-trials.csv) used AC power, 8 GB memory, macOS build 26C91 and Apple Clang 17.0.0 (clang-1700.0.13.5). Other apps remained open. We did not control background activity or record per-trial temperature. These results do not establish sustained speed or performance on other configurations.
+
 ## Does parallel work finish sooner?
 
 ![Median time for a fixed CPU task, from top to bottom. One worker took 2.307 seconds, four took 0.612 and eight took 0.410.](figures/workers.png)
@@ -31,7 +54,7 @@ Each column represents one 15-second capture. For the medians, use the 15 nonemp
 | 4 | 0.612 s | 3.77× | 5.83 W |
 | 8 | 0.410 s | 5.62× | 6.36 W |
 
-The arithmetic probe ran three times per setting on AC with matching checksums. Divide the one-worker median by each unrounded median. Moving from four to eight workers saved about 0.20 seconds here. Apps must be able to split their work to benefit. The profile does not change worker counts.
+Process power is the median of each pass’s energy in nanojoules divided by elapsed seconds and one billion. It excludes other processes. The arithmetic probe ran three times per setting on AC with matching checksums. Divide the one-worker median by each unrounded median. Moving from four to eight workers saved about 0.20 seconds here. Apps must be able to split their work to benefit. The profile does not change worker counts.
 
 [Raw passes](../evidence/hardware/passes.csv) · [Method and limitations](../HARDWARE.md#method)
 
@@ -47,6 +70,8 @@ This separate probe assigns a full loop to **each** job. Compare across a row on
 [Matched medians](../evidence/power-review/summary.csv) · [Original runs](../POWER.md#measurements)
 
 ## Replay the archived CPU and power tests
+
+Run `python3 tools/check_docs.py` from the root to validate local documentation links and the published comparisons without a build. Worker replay reads the supplied CSV. Power replay reads the trial files embedded at build time.
 
 From the root of a [built checkout](LOCAL-BUILD.md#build-and-verify), these commands read saved data without generating a fresh benchmark.
 

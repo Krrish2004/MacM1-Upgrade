@@ -45,7 +45,7 @@ Tools included top, ps, sample, vm_stat, sysctl, iostat, ioreg, pmset, system_pr
 
 ## Experiments in suggested order
 
-These changes remain untested. Use the [capture procedure](README.md#capture-a-slowdown) and restore the starting state after each comparison.
+These changes remain untested. Use the [capture procedure](docs/CAPTURE.md) and restore the starting state after each comparison.
 
 | Order | Test | Measure and restore |
 |---|---|---|

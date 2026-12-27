@@ -4,7 +4,7 @@ Run examples from the repository root. These notes cover the earlier standalone 
 
 ## Follow-up on battery performance and Dock preferences
 
-See [power tests and rollback](../POWER.md) for the later AC and battery comparison, REA findings and the two preferences changed after the initial investigation. Run `./dock-profile.zsh undo` to restore the original Dock settings.
+See [power tests and rollback](../POWER.md) for the later AC and battery comparison, REA findings and the two preferences changed after the initial investigation. Only in the original legacy checkout with its ownership marker, run `./dock-profile.zsh undo` to restore the original Dock settings.
 
 ## Display and rollback verification
 

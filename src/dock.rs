@@ -153,7 +153,11 @@ impl Pair {
                     ))
                 }
                 State::Writing if *v == Value::Absent => self.ownership[i] = State::Free,
-                State::Removing if *v == Value::Absent => self.ownership[i] = State::Free,
+                State::Removing if *v == Value::Absent => {
+                    // Deletion completed before the previous journal save.
+                    self.ownership[i] = State::Free;
+                    self.reload_pending = true;
+                }
                 State::Removing | State::Writing if apply => {
                     return Err("Interrupted state. Review undo first.".into())
                 }
@@ -228,6 +232,7 @@ impl Pair {
             self.reload_pending = true;
             save(self)?;
         }
+        let retry_reload = self.reload_pending && !changed;
         if changed || self.reload_pending {
             p.reload()
                 .map_err(|_| "Preferences saved. Dock reload pending. Retry or log in again.")?;
@@ -239,8 +244,12 @@ impl Pair {
         }
         Ok(if apply {
             "D1 and D2 verified"
-        } else {
+        } else if changed {
             "Owned Dock changes restored"
+        } else if retry_reload {
+            "Pending Dock reload completed. No further preferences removed."
+        } else {
+            "No owned Dock changes to restore."
         }
         .into())
     }
@@ -278,6 +287,36 @@ mod tests {
                 Ok(())
             }
         }
+    }
+    #[test]
+    fn missing_ownership_never_claims_restoration() {
+        for values in [[None; 2], [Some(Value::Target); 2]] {
+            let f = Fixture::default();
+            f.slots.set(values);
+            let msg = Pair::default().transact(&f, false, |_| Ok(())).unwrap();
+            assert_eq!(msg, "No owned Dock changes to restore.");
+            assert_eq!(f.slots.get(), values);
+            assert_eq!(f.restarts.get(), 0);
+        }
+    }
+    #[test]
+    fn recover_after_delete_before_journal_save() {
+        let f = Fixture::default();
+        let mut p = Pair {
+            ownership: [State::Removing, State::Free],
+            reload_pending: false,
+        };
+        let mut saved = Pair::default();
+        let msg = p
+            .transact(&f, false, |state| {
+                saved = state.clone();
+                Ok(())
+            })
+            .unwrap();
+        assert!(msg.contains("reload completed"));
+        assert!(!saved.active() && !saved.reload_pending);
+        saved.transact(&f, false, |_| Ok(())).unwrap();
+        assert_eq!(f.restarts.get(), 1);
     }
     #[test]
     fn roundtrip_and_preserve_later_edit() {

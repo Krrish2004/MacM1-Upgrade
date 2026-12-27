@@ -10,7 +10,7 @@ Apply and undo require **MacBookAir10,1** running macOS build **26C91**. The loc
 
 ## What difference can I expect?
 
-<img align="right" width="215" src="docs/figures/air.png" alt="Sculta laptop illustration. Upper bar shows 3015 M of compressed memory before cleanup, lower bar shows 2503 M after.">
+<img width="240" src="docs/figures/air.png" alt="Sculta laptop illustration. Upper bar shows 3015 M of compressed memory before cleanup, lower bar shows 2503 M after.">
 
 **App speedup is unknown.** You may notice less animation when launching or minimizing windows. If your Mac already has ample memory and little background activity, you may see no measurable change.
 
@@ -18,7 +18,9 @@ On one 8 GB Air, median compressed memory fell from **3015 M to 2503 M** after s
 
 The separate [CPU and power tests](docs/RESULTS.md) show how the same machine handled different worker counts and power sources. The guide leaves clocks, voltage, drivers and battery warnings unchanged.
 
-<br clear="right">
+### A measured build improvement
+
+Compiling four source files with four Make jobs took **246 ms** at the median, down from **625 ms** with one job. That saved **379 ms (60.7%)** on this task. Parallel builds use a [separate command](docs/RESULTS.md#how-much-time-did-a-parallel-build-save). Running `apply -y` leaves job counts alone.
 
 ## Start from a clone
 
@@ -30,7 +32,7 @@ Build on Apple silicon with Apple Command Line Tools, the macOS SDK and Rust 1.8
 ./dist/current/M1Air/m1-air plan
 ```
 
-The last two commands only inspect your Mac. Review the plan before choosing a command below. Use a local foreground Terminal as the logged-in desktop user.
+The last two commands only inspect your Mac. In the doctor output, check that `supported_candidate`, `check_probe` and `scale_probe` are all true. A successful exit alone does not confirm eligibility. Review the plan before choosing a command below. Use a local foreground Terminal as the logged-in desktop user.
 
 | Goal | Command after building |
 | --- | --- |

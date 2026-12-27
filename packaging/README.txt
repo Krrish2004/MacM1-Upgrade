@@ -15,3 +15,8 @@ optional and require user action. No admin access, downloads or installs.
 Keep ~/Library/Application Support/M1Air/v1 for recovery between runs.
 Do not remove another checkout's legacy marker. Review previous changes
 before applying this profile. No battery warning or processor limit changes.
+
+Run doctor and check supported_candidate, check_probe and scale_probe are true.
+A legacy marker in the current directory skips Dock apply and undo. Review
+status even after exit 0. If a Dock reload is pending, retry the same command
+or log in again. Only the original legacy checkout should undo legacy changes.

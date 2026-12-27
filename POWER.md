@@ -42,9 +42,9 @@ Loaded drivers included AppleSmartBatteryManager 161.0.0, ApplePMGR and AppleT81
 
 Both launchanim and mineffect were originally absent. Applied launchanim=false to request no application opening bounce and mineffect=scale for minimization. Verified both stored values, ran undo, verified both keys absent, then reapplied and verified. Actual frame timing remains unmeasured.
 
-- Restore with `./dock-profile.zsh undo`. Keep the ignored local-captures/dock-profile-active marker until rollback. The script preserves later changes to different values.
+- Restore from the original legacy checkout with `./dock-profile.zsh undo`. Keep the ignored local-captures/dock-profile-active marker until rollback. The script preserves later changes to different values.
 - Reapply with `./dock-profile.zsh apply` only when both original keys are absent. Each action restarts the current user's Dock.
-- If the marker is lost, check the two preferences first. On the original Mac only, restore unchanged profile values with `defaults delete com.apple.dock launchanim` and `defaults delete com.apple.dock mineffect`, then restart the Dock.
+- If the marker is lost, preserve both preferences unless independent records confirm the original values and ownership. Matching values alone are insufficient. On the original Mac only, restore unchanged profile values with `defaults delete com.apple.dock launchanim` and `defaults delete com.apple.dock mineffect`, then restart the Dock.
 
 No battery warnings, thermal safeguards, drivers, indexing, database services or VM settings were changed. The [ranked experiments](INVESTIGATION.md#experiments-in-suggested-order) remain available for workload-specific delays.
 

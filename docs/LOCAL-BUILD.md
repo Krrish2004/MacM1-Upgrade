@@ -4,6 +4,12 @@ This is a local development image for **MacBookAir10,1, macOS build 26C91**. The
 
 **Starting from a fresh clone?** Follow [Build and verify](#build-and-verify) first. The steps below assume you already built the image.
 
+## Before changing anything
+
+The package targets macOS 11.0 for compilation. Apply and undo require an ARM64-capable MacBookAir10,1 on build 26C91. Run `./dist/current/M1Air/m1-air doctor` and check that `supported_candidate`, `check_probe` and `scale_probe` are all true. Doctor can exit successfully with false values. The CLI checks the foreground desktop session separately when you apply or undo.
+
+Use `status` after each operation. A skip can exit 0. A legacy marker in the working directory blocks both Dock operations, and the command exits 1 if the journal still records active Dock ownership. If a reload is pending, retry the same action or log in again to refresh the Dock. Check the journal before retrying any interrupted operation.
+
 ## Run the profile
 
 Open the locally built disk image. In Terminal, use the name of its mounted volume.
@@ -39,17 +45,21 @@ From the checkout after building, run any of these individually.
 air=./dist/current/M1Air/m1-air
 "$air" measure snapshot
 "$air" measure gpu 10
-"$air" measure capture --seconds 15 > before.json
-"$air" measure capture --seconds 15 > after.json
-"$air" compare before.json after.json
+mkdir -p local-captures
+trial=$(mktemp -d local-captures/trial.XXXXXX)
+"$air" measure capture --seconds 15 > "$trial/before.json"
+# Make one reversible change, then repeat the same task.
+"$air" measure capture --seconds 15 > "$trial/after.json"
+"$air" compare "$trial/before.json" "$trial/after.json"
 "$air" replay evidence/hardware/passes.csv
 "$air" replay-power
 "$air" measure check
 "$air" measure bench
-"$air" run --jobs 4 -- make
+# Replace /path/to/project with a project containing a Makefile.
+"$air" run --jobs 4 -- make -C /path/to/project
 ```
 
-The last example executes your own project command. Job counts are scheduling hints. Measurements are optional. The two probe commands generate CPU load. Run captures with the same workload and power source, with the change between captures. Comparisons report sample summaries. Repeat at least three times before attributing a benefit. Job timing, reported process power and device-tree frequencies cannot diagnose a forced hardware cap by themselves.
+The last example executes your own project command. Job counts are scheduling hints. Measurements are optional. The two probe commands generate CPU load. Run captures with the same workload and power source, with the change between captures. Comparisons report sample summaries. Use three runs for a preliminary check and the [six-pair protocol](RESULTS.md#measure-your-own-workload) for reporting. Job timing, reported process power and device-tree frequencies cannot diagnose a forced hardware cap by themselves.
 
 Use `measure capture --seconds 15 --export NEW_DIRECTORY` to include private process names, VM/GPU samples, disk throughput and boundary summaries. The directory must be new. No process arguments are requested. Keep redirected JSON private too. Shell redirection is controlled by the calling shell.
 
@@ -63,7 +73,7 @@ Release builders need macOS on arm64, Rust 1.88.0 with Cargo and rustfmt, and Ap
 
 The first source build downloads locked crates unless using the offline source kit. The script runs Rust tests, builds both helpers, signs them locally, embeds their final digests in the native binary, checks Mach-O platform and libraries, packages the read-only image, mounts it for smoke tests and prints the output paths. Successful builds appear under `dist/`. The CLI, manifest, notices, SBOM and DMG checksum are included.
 
-`./packaging/offline-source.zsh` builds a source archive from a clean committed tree with vendored Rust dependencies and reruns the tests with an empty Cargo cache. Extract it on a builder with the pinned Rust and Apple toolchains. No Apple SDKs or proprietary developer tools are redistributed. For individual development tasks put Cargo on PATH and run `cargo run --frozen --bin airbuild -- doctor`. Other tasks include `plan probes`, `test runtime`, `test sdk`, `test policy`, `test driverkit-host`, `test driverkit-native`, `inspect FILE`, `evidence FILE` and `test rom-test`. Research recipes reuse the repository's existing scripts and their [separate prerequisites](RUST-TOOLS-PLAN.md).
+`./packaging/offline-source.zsh` builds a source archive from a clean committed tree with vendored Rust dependencies and reruns the tests with an empty Cargo cache. Creating the kit requires access to the locked crate sources. Extract it on a builder with the pinned Rust and Apple toolchains. No Apple SDKs or proprietary developer tools are redistributed. For individual development tasks put Cargo on PATH, run `cargo fetch --locked` on an uncached source checkout, then run `cargo run --frozen --bin airbuild -- doctor`. Other tasks include `plan probes`, `test runtime`, `test sdk`, `test policy`, `test driverkit-host`, `test driverkit-native`, `inspect FILE`, `evidence FILE` and `test rom-test`. Research recipes reuse the repository's existing scripts and their [separate prerequisites](RUST-TOOLS-PLAN.md).
 
 ### Distribution controls
 

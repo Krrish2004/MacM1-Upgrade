@@ -2,7 +2,7 @@
 
 > Historical design record. See [local implementation and outstanding gates](LOCAL-BUILD.md) for current status.
 
-**Planning specification only.** No Rust binary, Xcode alternative, SDK bundle or signed image is present. The [main plan](M1-AIR-PLAN.md) defines who can run the release, the nine actions and how to undo them.
+**Planning baseline on 27 December 2026, before implementation.** At that point the checkout contained no Rust binary, SDK bundle or signed image. The [main plan](M1-AIR-PLAN.md) defines who can run the release, the nine actions and how to undo them.
 
 ## 1. Architecture decision
 

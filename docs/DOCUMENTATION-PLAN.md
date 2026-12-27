@@ -10,6 +10,11 @@ The opening page should let a Mac owner decide whether to try the guide, what mi
 | 4 | Can I reproduce it? | [Capture instructions](CAPTURE.md), timing protocol and figure sources | Keep private traces out of Git and pair every figure with text values |
 | 5 | Where is the underlying research? | [Documentation index](README.md) | Keep historical paths and label experimental tools |
 
+## Verification record
+
+- The [paired build comparison](RESULTS.md#how-much-time-did-a-parallel-build-save) covers a real compiler workload. It tests the standalone job control. Desktop app response time remains unmeasured.
+- A clean local clone of revision `89aa08a` built in a path containing a space on build 26C91 with the existing toolchain and Cargo cache. All 25 Rust tests, package smoke tests, doctor and plan passed. The desktop account retained its existing journal. This run did not exercise preference writes or recovery on a fresh user account.
+
 ## Next evidence to collect
 
 1. Time a fixed app task with and without one change on the same machine. Record skips and unchanged runs. Use the [paired protocol](RESULTS.md#measure-your-own-workload).

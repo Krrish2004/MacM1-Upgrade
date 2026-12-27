@@ -26,9 +26,24 @@ for probe in check_probe scale_probe; do
     [[ $(plutil -extract "$probe" raw "$tmp/doctor.json") == true ]]
 done
 isolated plan
-isolated status --json >/dev/null
-if isolated apply </dev/null >"$tmp/out" 2>&1; then exit 1; fi
-if isolated undo </dev/null >"$tmp/out" 2>&1; then exit 1; fi
+isolated status --json >"$tmp/initial.json"
+for action in apply undo; do
+    for flag in "" -y; do
+        rc=0
+        isolated "$action" ${flag:+"$flag"} </dev/null >"$tmp/out" 2>&1 || rc=$?
+        [[ $rc == 2 ]]
+        grep -Fq 'Use a foreground local Terminal' "$tmp/out"
+        isolated status --json >"$tmp/current.json"
+        cmp "$tmp/initial.json" "$tmp/current.json"
+    done
+done
+mkdir -p "$tmp/legacy/local-captures/dock-profile-active" "$tmp/fresh"
+for location in legacy fresh; do
+    expected=false
+    if [[ $location == legacy ]]; then expected=true; fi
+    (cd "$tmp/$location" && isolated status --json) >"$tmp/marker.json"
+    [[ $(plutil -extract legacy_in_current_directory raw "$tmp/marker.json") == $expected ]]
+done
 isolated replay-power >/dev/null
 isolated replay evidence/hardware/passes.csv >"$tmp/replay.json"
 [[ $(plutil -extract fastest_workers raw "$tmp/replay.json") == 8 ]]
