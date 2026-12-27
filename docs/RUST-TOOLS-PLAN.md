@@ -1,5 +1,7 @@
 # Lightweight Rust tooling and release design
 
+> Historical design record. See [local implementation and outstanding gates](LOCAL-BUILD.md) for current status.
+
 **Planning specification only.** No Rust binary, Xcode alternative, SDK bundle or signed image is present. The [main plan](M1-AIR-PLAN.md) defines who can run the release, the nine actions and how to undo them.
 
 ## 1. Architecture decision

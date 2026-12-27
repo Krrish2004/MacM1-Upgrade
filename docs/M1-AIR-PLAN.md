@@ -1,5 +1,7 @@
 # One-command optimization for the M1 MacBook Air
 
+> Historical design record. See [local implementation and outstanding gates](LOCAL-BUILD.md) for current status.
+
 **Design record · 27 December 2026 · Plan only · Baseline commit `cba418f`**
 
 The release goal is one guided command that reproduces all nine actions recorded on the original Mac. A standard user should be able to run it offline from a downloaded release, see every proposed change, skip any action and restore the changes later. The command and Rust tools below are proposed interfaces. This checkout contains the earlier individual tools. It has no unified executable or published installer.

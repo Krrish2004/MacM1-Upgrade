@@ -12,8 +12,10 @@ static void report(void) {
     IOReturn result = IOPMCopyCPUPowerStatus(&status);
     uint32_t level = 0;
     IOReturn warn = IOPMGetThermalWarningLevel(&level);
+    int lowPower = -1; // Unavailable on macOS 11.
+    if (@available(macOS 12.0, *)) lowPower = p.lowPowerModeEnabled;
     printf("thermal=%ld lowPower=%d activeCPUs=%lu warning=%s CPUstatus=%s\n",
-        (long)p.thermalState,p.lowPowerModeEnabled,(unsigned long)p.activeProcessorCount,
+        (long)p.thermalState,lowPower,(unsigned long)p.activeProcessorCount,
         warn ? (warn==kIOReturnNotFound ? "unpublished" : "unknown") : @(level).stringValue.UTF8String,
         result ? (result==kIOReturnNotFound ? "unpublished" : "unknown") :
         [(__bridge NSDictionary *)status description].UTF8String);
