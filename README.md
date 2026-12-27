@@ -38,3 +38,9 @@ Sampling is approximately once per second. The streams start independently and c
 ## Follow-up on battery performance and Dock preferences
 
 See [power tests and rollback](POWER.md) for the later AC and battery comparison, REA findings and the two preferences changed after the initial investigation. Run `./dock-profile.zsh undo` to restore the original Dock settings.
+
+## Display and rollback verification
+
+The later [display changes](POWER.md#follow-up-on-service-status-and-display-settings) enabled Reduce Motion and Reduce Transparency independently of the Dock profile. Those switches require separate rollback.
+
+Run `./test-dock-profile.zsh` to test the Dock script with a temporary preference file and a simulated restart. Tests cover repeated calls, an existing profile, preserving custom settings, an interrupted apply and a read failure after a successful write. Retry the same command after resolving a temporary error. Retain the local marker and journal during recovery.

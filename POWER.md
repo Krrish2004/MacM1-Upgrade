@@ -47,3 +47,9 @@ Both launchanim and mineffect were originally absent. Applied launchanim=false t
 - If the marker is lost, check the two preferences first. On the original Mac only, restore unchanged profile values with `defaults delete com.apple.dock launchanim` and `defaults delete com.apple.dock mineffect`, then restart the Dock.
 
 No battery warnings, thermal safeguards, drivers, indexing, database services or VM settings were changed. The [ranked experiments](INVESTIGATION.md#experiments-in-suggested-order) remain available for workload-specific delays.
+
+## Follow-up on service status and display settings
+
+System Settings explicitly attributed Service Recommended to significantly reduced capacity. A second IORegistry reading gave 3229 / 4382 (73.7%), consistent with the rounded 74% reading. The low-charge warning was off. REA with Hopper traced IOPSBatteryHealthState in the same powerd build to a dictionary assignment in sub_100018774 (session evidence ev_c79dfdfe09f8aba4f80f425e7acb37a5181cc8fcd1f47299d0c0938966856610). This is evidence of status reporting only. Software edits cannot restore worn cells. No status data was changed. A technician can assess replacement through Battery Health → Service Options.
+
+Reduce Motion and Reduce Transparency were both off before this follow-up. Both switches were enabled and verified in System Settings. They affect animations and background appearance. No speedup is established. To restore the previous appearance, turn off Reduce Motion under Accessibility → Motion and Reduce Transparency under Accessibility → Display. The Dock script manages its two Dock keys separately.
