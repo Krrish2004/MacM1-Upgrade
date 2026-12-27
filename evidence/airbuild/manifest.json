@@ -1,0 +1,19 @@
+{
+  "candidate_build": "26C91",
+  "clean_checkout": true,
+  "lock_sha256": "ebc0c6fedc7538faa1c9e1e8c87d16fb114f2ee682d70cdc64fb4ed6d1d80ebc",
+  "revision": "1c5bd8f5719cfd2a9ce4d1b1c728605269fb9aab",
+  "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "schema": 1,
+  "sha256": {
+    "NOTICES.txt": "6a2c6187ae68a5f2a42a99ffbe47cb1bc4549a44f2d1b310949668c0533a3eec",
+    "README.txt": "6c2cb2c7eb7cd84f8bb298cf56635dfe91db709c9ab554659f0a9866323f16b7",
+    "libexec/air-check": "f27b622891413adf07a98ca81be893cb90989300d006146ebb3b2fee3422322f",
+    "libexec/air-scale": "878f8160bf793f4d021b20484fab7188e499a039bf8ac8a5c8c368e8a63c28e0",
+    "m1-air": "8f8b858260d364108ebc1297ab0898c5d539cfe0fbea5b48f2c0acaf8a24b3c4",
+    "sbom.json": "f8dd6cae4c3b164e4711bffeae8b2a9af53764cdfebb869273217b4e17fac6e2"
+  },
+  "signature": "ad-hoc local testing only",
+  "target": "aarch64-apple-darwin",
+  "version": "0.1.0"
+}
