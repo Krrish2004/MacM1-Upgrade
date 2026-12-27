@@ -8,6 +8,16 @@ A local command-line guide for testing reversible changes on an M1 MacBook Air. 
 
 Apply and undo require **MacBookAir10,1** running macOS build **26C91**. The local image is ad-hoc signed. There is no notarized release.
 
+## Measured improvements
+
+| Metric | Improvement |
+| --- | ---: |
+| [Four-file parallel compilation](docs/RESULTS.md#how-much-time-did-a-parallel-build-save) · 1 → 4 Make jobs | **60.7% less time** |
+| [Compressed memory](docs/RESULTS.md#did-the-cleanup-relieve-memory-pressure) · before → after cleanup | **17% reduction** |
+| [Synthetic CPU workload](docs/RESULTS.md#does-parallel-work-finish-sooner) · 1 → 8 workers | **5.62× throughput** |
+
+These three comparisons came from separate tests on one 8 GB M1 Air. They don’t predict how much faster your apps will run after `apply -y`.
+
 ## What difference can I expect?
 
 <img width="240" src="docs/figures/air.png" alt="Sculta laptop illustration. Upper bar shows 3015 M of compressed memory before cleanup, lower bar shows 2503 M after.">
