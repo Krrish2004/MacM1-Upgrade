@@ -51,3 +51,11 @@ On 27 December 2026, IA 1.1.0 exposed 47 tools and nine workflows. REA 6.9.0 pol
 | Demonstrate processor tuning | Open. No supported clock, voltage or wattage provider was demonstrated. The adapter requests device power states. |
 
 These repo tools do not install a driver, modify battery warnings or change hardware limits. Repeat the deployment checks when signing or provider support changes.
+
+## Guided checks on 27 December 2026
+
+Run `python3 tools/guided.py services` to render IA research guidance, check the platform SDK, correlate installed REA metadata with IORegistry, count valid signing identities and read the local acceptance ledger if present. Run `python3 -B tools/rea_live.py` for just the service JSON. An unknown result means the query failed. A missing declaration fails the check.
+
+AppleCLPC and AppleT8103PMGR were both present. The [DriverKit 27.3 audit](../evidence/cpu/driverkit-27.3.json) now reads the nested System/DriverKit framework tree and includes the LPW capability. The [device power declarations](https://developer.apple.com/documentation/driverkit/3325571-service_power_capabilities) and matching exports yielded no verified M1 processor control interface. Service presence and signing alone cannot establish one. The signing check still returned zero valid identities.
+
+The [virtual ROM workflow](../firmware/README.md) exercises ARM64 reset code with a snapshot of the M1 tables. The two checks are repo tools backed by REA. IA planned their inputs in an isolated workspace and the local runner implements the steps in Python and assembly. Neither tool changes the native REA catalog.

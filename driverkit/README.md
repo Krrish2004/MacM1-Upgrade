@@ -37,7 +37,7 @@ A low request allows the device to reduce power. It cannot force a transition. T
 
 ## Verification
 
-Run `./driverkit/check.zsh` from the repository root. It compiles [DriverPower.cpp](DriverPower.cpp) against macOS DriverKit headers, verifies a reference to the framework's ChangePowerState symbol, then runs [test.cpp](test.cpp) against a simulated provider. The real object is not linked into a driver or executed against hardware. Both installed macOS SDKs (14.5 and 15.5) passed. The DriverKit platform SDK and iig compiler were unavailable.
+Run `./driverkit/check.zsh` from the repository root. It compiles [DriverPower.cpp](DriverPower.cpp) against macOS DriverKit headers, verifies a reference to the framework's ChangePowerState symbol, then runs [test.cpp](test.cpp) against a simulated provider. The real object is not linked into a driver or executed against hardware. Both installed macOS SDKs (14.5 and 15.5) passed. The [later platform build](../tools/README.md) used the full DriverKit 27.3 SDK.
 
 REA inspected com.apple.AppleUserHIDDrivers.dext metadata (ev_fa41165daa5443733a094ca32ae6da70da5a67e619e2befc8502644dd8729cab). Its personalities illustrate provider matching for HID devices. No Apple matching identity was reused. A deployment requires an actual supported provider, a DriverKit target, appropriate entitlements and signing, a host app and device testing.
 

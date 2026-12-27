@@ -1,0 +1,32 @@
+{
+  "board": "Unicorn virtual ARM64",
+  "passed": 8,
+  "advertised_MHz": {
+    "ECPU": [
+      600,
+      972,
+      1332,
+      1704,
+      2064
+    ],
+    "PCPU": [
+      600,
+      828,
+      1056,
+      1284,
+      1500,
+      1728,
+      1956,
+      2184,
+      2388,
+      2592,
+      2772,
+      2988,
+      3096,
+      3144,
+      3204
+    ]
+  },
+  "object_evidence": "ev_e4f2749b9a345db559363e0333f0dc086f80358d2beccdeea1748b08b9797756",
+  "rom_sha256": "d5824284dde7e4fab94f3c3a80612ccc65c9485aa46dca26084c79851e4d7b49"
+}

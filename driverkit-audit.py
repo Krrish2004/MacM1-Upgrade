@@ -10,7 +10,9 @@ TERMS = re.compile(r"power|clock|freq|watt|volt|busstall|performance|pmgr|clpc|d
 
 
 def inspect_sdk(sdk):
-    framework = sdk / "System/Library/Frameworks/DriverKit.framework"
+    relative = Path("System/Library/Frameworks/DriverKit.framework")
+    nested = sdk / "System/DriverKit" / relative
+    framework = nested if nested.is_dir() else sdk / relative
     declarations = (framework / "Headers/IOService.iig").read_text()
     stub = (framework / "DriverKit.tbd").read_text()
     symbols = sorted({name for name in re.findall(r"\b_+[\w$]+", stub) if TERMS.search(name)})
@@ -22,7 +24,7 @@ def inspect_sdk(sdk):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sdk", type=Path, help="macOS SDK root (defaults to xcrun selection)")
+    parser.add_argument("--sdk", type=Path, help="DriverKit or macOS SDK root (defaults to xcrun selection)")
     args = parser.parse_args()
     sdk = args.sdk or Path(subprocess.check_output(["xcrun", "--show-sdk-path"], text=True).strip())
     try:

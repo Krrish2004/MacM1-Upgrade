@@ -7,7 +7,7 @@ REA with Hopper inspected the ARM64 slice of /usr/bin/cpuctl. The usage strings 
 
 IORegistry confirmed AppleT8103PMGR on AppleARMIODevice and AppleCLPC on ApplePMGRNub. The [bundle evidence](rea.tsv) documents their metadata. A user client name does not specify supported operations. No private calls were issued.
 
-The installed macOS SDK's DriverKit/IOService.iig describes SetPowerState as provider notification and ChangePowerState as a device low-power request. Neither accepts a CPU frequency or power budget. Apple's [DriverKit overview](https://developer.apple.com/documentation/driverkit) lists device families. No supported M1 CPU overclock interface was identified. Command Line Tools are installed, with no full Xcode installation found. Installing Xcode alone would not supply a CPU control contract.
+The installed macOS SDK's DriverKit/IOService.iig describes SetPowerState as provider notification and ChangePowerState as a device low-power request. Neither accepts a CPU frequency or power budget. Apple's [DriverKit overview](https://developer.apple.com/documentation/driverkit) lists device families. No supported M1 CPU overclock interface was identified. At the initial check only Command Line Tools were installed. Xcode 27.3 is now installed. Installing Xcode alone would not supply a CPU control contract.
 
 The [power policy and device-tree checks](states.txt) and [parallel workload results](../../POWER.md) cover different capabilities. The utility changes the selected stock policy or job concurrency. It cannot add firmware frequency states. No kernel extension, system extension or boot policy change was made.
 
@@ -15,7 +15,7 @@ The [power policy and device-tree checks](states.txt) and [parallel workload res
 
 REA inspected the installed com.apple.DriverKit framework bundle, version 1.0, using open_bundle_resources and inspect_plist. Evidence ev_ff95706ea1b20fba60f28238504aa193f8392ebb116a92c47144b03acb5c0257 identifies the framework only. The bundle exposed no standalone executable for REA to inspect.
 
-The separate [SDK audit](../../driverkit-audit.py) reads IOService.iig and the framework linker stub. Run `./driverkit-audit.py` for the selected SDK, or pass `--sdk` and the path to another macOS SDK. The [14.5](driverkit-14.5.json) and [15.5](driverkit-15.5.json) results both show off, on and low states. The installed SDKs predate the running macOS 27.3.1. The name filter is a discovery aid and cannot establish the absence of undocumented hardware capabilities.
+The separate [SDK audit](../../driverkit-audit.py) reads IOService.iig and the framework linker stub. Run `./driverkit-audit.py` for the selected SDK, or pass `--sdk` and the path to another macOS SDK. The [14.5](driverkit-14.5.json) and [15.5](driverkit-15.5.json) results both show off, on and low states. Those two SDKs predate the running macOS 27.3.1. The name filter is a discovery aid and cannot establish the absence of undocumented hardware capabilities.
 
 | Public method | Scope |
 |---|---|
