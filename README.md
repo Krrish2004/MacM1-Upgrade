@@ -10,10 +10,10 @@ Apply and undo require **MacBookAir10,1** running macOS build **26C91**. The loc
 
 ## Install and apply in one command
 
-Run in a local Terminal on the supported Mac with Apple Command Line Tools installed. This downloads and runs the [installer](install.sh) from `main`.
+Run in a local Terminal on the supported Mac with Apple Command Line Tools installed. This runs a fixed version of the [installer](install.sh) and builds the latest source from `main`.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/main/install.sh | /bin/bash
+curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/7534489c5c7664f93f3bd9e1a110c5cc1c171f87/install.sh | /bin/bash
 ```
 
 The installer clones the public repo, prepares Rust if needed, builds and tests the app, checks both probes and runs `apply -y`. No GitHub login or sudo required.

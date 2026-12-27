@@ -15,7 +15,7 @@ For a reproducible install, this single command downloads the complete installer
 For a preview, use the following instead. It builds and installs the CLI and switches the `current` link but skips preference changes.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/main/install.sh | /bin/bash -s -- --plan
+curl -fsSL https://raw.githubusercontent.com/Krrish2004/MacM1-Upgrade/7534489c5c7664f93f3bd9e1a110c5cc1c171f87/install.sh | /bin/bash -s -- --plan
 ```
 
 Run these individually after installation.
