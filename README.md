@@ -74,3 +74,7 @@ Mode commands preview changes unless you append `--apply`. Applying uses sudo fo
 Use run inside the relevant project. It adds -j to make or gmake. For other commands it sets CMAKE_BUILD_PARALLEL_LEVEL, CARGO_BUILD_JOBS and RAYON_NUM_THREADS in the child environment. Commands that ignore those variables will not change. Avoid conflicting job flags. On this 8 GB machine, compare four and eight workers on your actual task. These hints cannot make serial code parallel.
 
 Run `python3 test-m1-power.py` for simulated policy writes, verification failures and a child environment check. Actual privileged mode writes have not been tested. The [driver notes](evidence/cpu/interface-review.md) explain the hardware boundary.
+
+## DriverKit service API
+
+See [the device power interface](driverkit/README.md) for provider state notifications, low-power requests and host tests. CPU clock, voltage and package power writes are unsupported.
