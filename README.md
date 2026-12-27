@@ -44,3 +44,5 @@ See [power tests and rollback](POWER.md) for the later AC and battery comparison
 The later [display changes](POWER.md#follow-up-on-service-status-and-display-settings) enabled Reduce Motion and Reduce Transparency independently of the Dock profile. Those switches require separate rollback.
 
 Run `./test-dock-profile.zsh` to test the Dock script with a temporary preference file and a simulated restart. Tests cover repeated calls, an existing profile, preserving custom settings, an interrupted apply and a read failure after a successful write. Retry the same command after resolving a temporary error. Retain the local marker and journal during recovery.
+
+See [performance changes, measurements and rollback](OPTIMIZATION.md) for the subsequent memory and background activity review.
