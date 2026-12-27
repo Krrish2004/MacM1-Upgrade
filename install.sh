@@ -43,6 +43,9 @@ main() {
     esac
     [[ $EUID != 0 && -t 0 && -t 1 && -z ${SSH_CONNECTION:-} && -z ${SSH_TTY:-} ]] ||
         fail 'Use a local foreground Terminal without sudo.'
+    local group foreground
+    read -r group foreground < <(/bin/ps -o pgid=,tpgid= -p "$$")
+    [[ "$group" == "$foreground" ]] || fail 'Run in the foreground of your Terminal.'
     [[ $(uname -sm) == 'Darwin arm64' && $(/usr/sbin/sysctl -n hw.model) == MacBookAir10,1 &&
        $(/usr/bin/sw_vers -buildVersion) == 26C91 ]] ||
         fail 'Requires a native arm64 Terminal on MacBookAir10,1, macOS build 26C91.'
@@ -54,15 +57,25 @@ main() {
     work=$(mktemp -d)
     trap 'rm -rf "$work"' EXIT
     echo 'Cloning M1 Air into a temporary directory…'
-    local source="$work/source"
+    local source="$work/source" revision=${M1AIR_REV:-}
+    local flags=(--quiet --branch main)
+    if [[ -n $revision ]]; then
+        [[ $revision =~ ^[a-f0-9]{40}$ ]] || fail 'Expected a full commit ID.'
+    else
+        flags+=(--depth 1)
+    fi
     if command -v gh >/dev/null && gh auth status --hostname github.com >/dev/null 2>&1 &&
         GIT_SSH_COMMAND='ssh -o BatchMode=yes -o StrictHostKeyChecking=yes' \
-        gh repo clone "github.com/$repo" "$source" -- --quiet --depth 1 --branch main; then
+        gh repo clone "github.com/$repo" "$source" -- "${flags[@]}"; then
         echo 'Cloned with GitHub CLI.'
     else
         source="$work/public"
-        /usr/bin/git -c credential.helper= clone --quiet --depth 1 --branch main \
+        /usr/bin/git -c credential.helper= clone "${flags[@]}" \
             "https://github.com/$repo.git" "$source"
+    fi
+    if [[ -n $revision ]]; then
+        /usr/bin/git -C "$source" checkout --quiet --detach "$revision"
+        [[ $(/usr/bin/git -C "$source" rev-parse HEAD) == "$revision" ]] || fail 'Revision mismatch.'
     fi
     printf 'Building revision %s\n' "$(/usr/bin/git -C "$source" rev-parse HEAD)"
     local root="$HOME/Library/Application Support/M1Air" build cli check
