@@ -6,7 +6,15 @@ A local command-line guide for testing reversible changes on an M1 MacBook Air. 
 
 **0.1.1 · Local build only**
 
-Apply and undo require **MacBookAir10,1** running macOS build **26C91**. The local image is ad-hoc signed. There is no notarized release.
+## Mac compatibility
+
+The maintainer reports success on **every Mac they tested**. The full list of models, macOS builds and commands tested is still undocumented.
+
+**The published one-command installer requires an M1 MacBook Air (`MacBookAir10,1`) running macOS build `26C91`** in a native arm64 Terminal. The [installer](install.sh) stops on other configurations. The [app](src/profile.rs) also restricts apply and undo to that model and build.
+
+Check your model with `sysctl -n hw.model` and your macOS build with `sw_vers -buildVersion` before installing.
+
+The local image is ad-hoc signed. There is no notarized release.
 
 ## Install and apply in one command
 
